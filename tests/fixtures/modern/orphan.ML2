@@ -1,0 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+//! An unreachable Modern source discovered by its extension.
+package sample.orphan;
+/// Holds an orphan constant.
+const UNUSED = 7;

@@ -19,6 +19,6 @@
 - [`minidoc.loader._markReachable`](File-src-minidoc-loader-ml-952553188.md#function-function-minidoc-loader-markreachable-function-markreachable-project-path-src-minidoc-loader-ml-663354929) — function
 - [`minidoc.loader._parseFile`](File-src-minidoc-loader-ml-952553188.md#function-function-minidoc-loader-parsefile-function-parsefile-project-path-reachable-src-minidoc-loader-ml-977724158) — function
 - [`minidoc.loader._programPackage`](File-src-minidoc-loader-ml-952553188.md#function-function-minidoc-loader-programpackage-function-programpackage-program-src-minidoc-loader-ml-12223177) — function
-- [`minidoc.loader._resolveImport`](File-src-minidoc-loader-ml-952553188.md#function-function-minidoc-loader-resolveimport-function-resolveimport-request-importer-path-cfg-src-minidoc-loader-ml-117527558) — function
+- [`minidoc.loader._resolveImport`](File-src-minidoc-loader-ml-952553188.md#function-function-minidoc-loader-resolveimport-function-resolveimport-request-importer-path-cfg-module-name-void-src-minidoc-loader-ml-806592245) — function
 - [`minidoc.loader.discover`](File-src-minidoc-loader-ml-952553188.md#function-function-minidoc-loader-discover-function-discover-cfg-src-minidoc-loader-ml-1100276789) — function
 - [`minidoc.loader.loadProject`](File-src-minidoc-loader-ml-952553188.md#function-function-minidoc-loader-loadproject-function-loadproject-cfg-src-minidoc-loader-ml-285126779) — function

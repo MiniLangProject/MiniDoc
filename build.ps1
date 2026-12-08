@@ -43,17 +43,22 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 if (-not $SkipTests) {
-    & $Compiler `
-        (Join-Path $root "tests\runtests.ml") `
-        (Join-Path $outputDirectory "minidoc_tests.exe") `
-        -I $sourceRoot `
-        -I $compilerSources
-    if ($LASTEXITCODE -ne 0) {
-        throw "MiniDoc test compilation failed with exit code $LASTEXITCODE"
-    }
-    & (Join-Path $outputDirectory "minidoc_tests.exe") $root
-    if ($LASTEXITCODE -ne 0) {
-        throw "MiniDoc tests failed with exit code $LASTEXITCODE"
+    foreach ($suite in @("runtests", "modern_syntax", "modern_metrics")) {
+        $testName = "minidoc_${suite}_tests.exe"
+        if ($suite -eq "runtests") { $testName = "minidoc_tests.exe" }
+        $testBinary = Join-Path $outputDirectory $testName
+        & $Compiler `
+            (Join-Path $root "tests\$suite.ml") `
+            $testBinary `
+            -I $sourceRoot `
+            -I $compilerSources
+        if ($LASTEXITCODE -ne 0) {
+            throw "MiniDoc $suite test compilation failed with exit code $LASTEXITCODE"
+        }
+        & $testBinary $root
+        if ($LASTEXITCODE -ne 0) {
+            throw "MiniDoc $suite tests failed with exit code $LASTEXITCODE"
+        }
     }
 }
 

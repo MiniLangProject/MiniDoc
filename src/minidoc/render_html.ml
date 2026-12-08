@@ -195,7 +195,9 @@ function _symbolHtml(project, doc_symbol, heading)
   writer.appendString("<article class=\"symbol\" id=\"" + doc_symbol.id + "\">")
   writer.appendString("<h" + heading + "><a class=\"permalink\" href=\"#" + doc_symbol.id + "\" aria-label=\"Permalink\">#</a> " + util.htmlEscape(doc_symbol.name) + "</h" + heading + ">")
   if doc_symbol.deprecated then writer.appendString("<div class=\"notice deprecated\"><strong>Deprecated.</strong> " + util.htmlEscape(_tagValue(doc_symbol, "deprecated")) + "</div>") end if
-  writer.appendString("<pre class=\"signature\"><code>" + util.htmlEscape(doc_symbol.signature) + "</code></pre>")
+  code_open = "<code>"
+  if util.isModernSource(doc_symbol.file_path) then code_open = "<code class=\"language-ml2\">" end if
+  writer.appendString("<pre class=\"signature\">" + code_open + util.htmlEscape(doc_symbol.signature) + "</code></pre>")
   if doc_symbol.summary != "" then writer.appendString("<p class=\"summary\">" + util.htmlEscape(doc_symbol.summary) + "</p>") end if
   if doc_symbol.details != "" then writer.appendString(_markdownHtml(doc_symbol.details)) end if
   if len(doc_symbol.parameters) > 0 then

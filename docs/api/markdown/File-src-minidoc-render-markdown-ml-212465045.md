@@ -69,7 +69,7 @@ Counts project-owned files importing one dependency file.
 | `dependency_id` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L548)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L550)
 
 <a id="function-function-minidoc-render-markdown-filebyid-function-filebyid-project-id-src-minidoc-render-markdown-ml-579038907"></a>
 ### _fileById
@@ -169,7 +169,7 @@ Performs the '_homeName' step in MiniDoc's Markdown renderer.
 | `project` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L720)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L722)
 
 <a id="function-function-minidoc-render-markdown-indentedcode-function-indentedcode-text-src-minidoc-render-markdown-ml-511409356"></a>
 ### _indentedCode
@@ -185,7 +185,7 @@ Performs the '_indentedCode' step in MiniDoc's Markdown renderer.
 | `text` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L618)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L620)
 
 <a id="function-function-minidoc-render-markdown-istype-function-istype-doc-symbol-src-minidoc-render-markdown-ml-1542253352"></a>
 ### _isType
@@ -250,7 +250,7 @@ Performs the '_packages' step in MiniDoc's Markdown renderer.
 | `project` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L271)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L273)
 
 <a id="function-function-minidoc-render-markdown-projectdescription-function-projectdescription-project-src-minidoc-render-markdown-ml-1404482280"></a>
 ### _projectDescription
@@ -266,7 +266,7 @@ Performs the '_projectDescription' step in MiniDoc's Markdown renderer.
 | `project` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L285)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L287)
 
 <a id="function-function-minidoc-render-markdown-renderdependencies-function-renderdependencies-project-src-minidoc-render-markdown-ml-1169613352"></a>
 ### _renderDependencies
@@ -282,7 +282,7 @@ Renders imported source dependencies without expanding their API pages.
 | `project` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L564)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L566)
 
 <a id="function-function-minidoc-render-markdown-renderdiagnostics-function-renderdiagnostics-project-src-minidoc-render-markdown-ml-478275432"></a>
 ### _renderDiagnostics
@@ -298,7 +298,7 @@ Performs the '_renderDiagnostics' step in MiniDoc's Markdown renderer.
 | `project` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L604)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L606)
 
 <a id="function-function-minidoc-render-markdown-renderfile-function-renderfile-project-file-src-minidoc-render-markdown-ml-1369235800"></a>
 ### _renderFile
@@ -315,7 +315,7 @@ Performs the '_renderFile' step in MiniDoc's Markdown renderer.
 | `file` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L501)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L503)
 
 <a id="function-function-minidoc-render-markdown-renderfiles-function-renderfiles-project-src-minidoc-render-markdown-ml-234256500"></a>
 ### _renderFiles
@@ -331,7 +331,7 @@ Performs the '_renderFiles' step in MiniDoc's Markdown renderer.
 | `project` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L340)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L342)
 
 <a id="function-function-minidoc-render-markdown-rendergraphpage-function-rendergraphpage-project-title-image-name-description-src-minidoc-render-markdown-ml-1268984211"></a>
 ### _renderGraphPage
@@ -350,7 +350,7 @@ Performs the '_renderGraphPage' step in MiniDoc's Markdown renderer.
 | `description` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L749)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L751)
 
 <a id="function-function-minidoc-render-markdown-renderhome-function-renderhome-project-src-minidoc-render-markdown-ml-1392245616"></a>
 ### _renderHome
@@ -366,7 +366,7 @@ Performs the '_renderHome' step in MiniDoc's Markdown renderer.
 | `project` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L292)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L294)
 
 <a id="function-function-minidoc-render-markdown-rendermetrics-function-rendermetrics-project-src-minidoc-render-markdown-ml-1897863144"></a>
 ### _renderMetrics
@@ -382,7 +382,7 @@ Performs the '_renderMetrics' step in MiniDoc's Markdown renderer.
 | `project` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L631)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L633)
 
 <a id="function-function-minidoc-render-markdown-renderpackage-function-renderpackage-project-package-name-src-minidoc-render-markdown-ml-1076586018"></a>
 ### _renderPackage
@@ -399,7 +399,7 @@ Performs the '_renderPackage' step in MiniDoc's Markdown renderer.
 | `package_name` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L472)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L474)
 
 <a id="function-function-minidoc-render-markdown-renderpackagesindex-function-renderpackagesindex-project-src-minidoc-render-markdown-ml-593340696"></a>
 ### _renderPackagesIndex
@@ -415,7 +415,7 @@ Performs the '_renderPackagesIndex' step in MiniDoc's Markdown renderer.
 | `project` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L458)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L460)
 
 <a id="function-function-minidoc-render-markdown-rendersidebar-function-rendersidebar-project-src-minidoc-render-markdown-ml-197078972"></a>
 ### _renderSidebar
@@ -431,7 +431,7 @@ Performs the '_renderSidebar' step in MiniDoc's Markdown renderer.
 | `project` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L727)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L729)
 
 <a id="function-function-minidoc-render-markdown-rendersymbols-function-rendersymbols-project-src-minidoc-render-markdown-ml-878417144"></a>
 ### _renderSymbols
@@ -447,7 +447,7 @@ Performs the '_renderSymbols' step in MiniDoc's Markdown renderer.
 | `project` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L360)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L362)
 
 <a id="function-function-minidoc-render-markdown-rendertests-function-rendertests-project-src-minidoc-render-markdown-ml-274041520"></a>
 ### _renderTests
@@ -463,7 +463,7 @@ Render the std.test discovery inventory.
 | `project` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L407)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L409)
 
 <a id="function-function-minidoc-render-markdown-rendertype-function-rendertype-project-type-symbol-src-minidoc-render-markdown-ml-1036185877"></a>
 ### _renderType
@@ -480,7 +480,7 @@ Performs the '_renderType' step in MiniDoc's Markdown renderer.
 | `type_symbol` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L583)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L585)
 
 <a id="function-function-minidoc-render-markdown-sorttags-function-sorttags-tags-src-minidoc-render-markdown-ml-1028920960"></a>
 ### _sortTags
@@ -529,7 +529,7 @@ Return the lifecycle role carried by a fixture declaration.
 | `doc_symbol` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L397)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L399)
 
 <a id="function-function-minidoc-render-markdown-symbolhastag-function-symbolhastag-doc-symbol-name-src-minidoc-render-markdown-ml-1195790431"></a>
 ### _symbolHasTag
@@ -546,7 +546,7 @@ Return whether a documented declaration carries a named tag.
 | `name` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L376)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L378)
 
 <a id="function-function-minidoc-render-markdown-symbollink-function-symbollink-project-doc-symbol-src-minidoc-render-markdown-ml-1288607865"></a>
 ### _symbolLink
@@ -580,7 +580,7 @@ Collect non-empty tag keys used by test metadata.
 | `name` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L386)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L388)
 
 <a id="function-function-minidoc-render-markdown-typepage-function-typepage-doc-symbol-src-minidoc-render-markdown-ml-1928748606"></a>
 ### _typePage
@@ -632,7 +632,7 @@ Performs the '_writeGenerated' step in MiniDoc's Markdown renderer.
 | `content` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L760)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L762)
 
 <a id="function-function-minidoc-render-markdown-render-function-render-project-src-minidoc-render-markdown-ml-12269608"></a>
 ### render
@@ -650,4 +650,4 @@ Writes the complete Markdown documentation tree and removes stale generated file
 
 **Since:** `0.1.0`
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L773)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/render_markdown.ml#L775)

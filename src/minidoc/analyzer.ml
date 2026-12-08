@@ -16,6 +16,7 @@ import std.string as strings
 import mlc.tools as tools
 import minidoc.doc_comments as comments
 import minidoc.model as model
+import minidoc.modern_source as modern_text
 import minidoc.util as util
 
 /// Performs the '_qualified' step in MiniDoc's symbol-analysis pipeline.
@@ -41,13 +42,24 @@ function _typeName(value, optional)
   return result
 end function
 
+/// Escapes a Classic-compatible name reserved only by the Modern frontend.
+/// @internal
+function _modernIdentifier(name)
+  if util.containsString(["do", "foreach", "dynamic", "checked", "null", "new"], name) then return "@" + name end if
+  return name
+end function
+
 /// Converts a MiniLang expression node into a compact source-like representation.
 /// @param expr Expression AST node to format.
+/// @param modern_source Use Modern expression spelling when true.
 /// @since 0.1.0
-function expressionText(expr)
+function expressionText(expr, modern_source = false)
   if typeof(expr) == "void" then return "" end if
   kind = tools.ast_kind(expr)
-  if kind == "VoidLit" then return "void" end if
+  if kind == "VoidLit" then
+    if modern_source then return "null" end if
+    return "void"
+  end if
   if kind == "Num" or kind == "Bool" then
     scalar = tools.ast_value(expr)
     // Compact AST arenas can be reset while MiniDoc loads additional orphan
@@ -67,25 +79,36 @@ function expressionText(expr)
     value = strings.replaceAll(value, "\0", "\\0")
     return "\"" + value + "\""
   end if
-  if kind == "VoidLit" then return "void" end if
-  if kind == "Var" then return tools.ast_name(expr) end if
-  if kind == "Unary" then return tools.ast_op(expr) + expressionText(tools.ast_right(expr)) end if
-  if kind == "Bin" then return expressionText(tools.ast_left(expr)) + " " + tools.ast_op(expr) + " " + expressionText(tools.ast_right(expr)) end if
-  if kind == "Coalesce" then return expressionText(expr.left) + " ?? " + expressionText(expr.right) end if
+  if kind == "Var" then
+    if modern_source then return _modernIdentifier(tools.ast_name(expr)) end if
+    return tools.ast_name(expr)
+  end if
+  if kind == "Unary" then
+    op = tools.ast_op(expr)
+    if modern_source and op == "not" then op = "!" end if
+    return op + expressionText(tools.ast_right(expr), modern_source)
+  end if
+  if kind == "Bin" then
+    op = tools.ast_op(expr)
+    if modern_source and op == "and" then op = "&&" end if
+    if modern_source and op == "or" then op = "||" end if
+    return expressionText(tools.ast_left(expr), modern_source) + " " + op + " " + expressionText(tools.ast_right(expr), modern_source)
+  end if
+  if kind == "Coalesce" then return expressionText(expr.left, modern_source) + " ?? " + expressionText(expr.right, modern_source) end if
   if kind == "IsType" then
     suffix = " is "
     if expr.negated then suffix = " is not " end if
-    return expressionText(expr.expr) + suffix + expr.type_name
+    return expressionText(expr.expr, modern_source) + suffix + expr.type_name
   end if
-  if kind == "TypeGuard" then return expressionText(expr.expr) end if
-  if kind == "Member" then return expressionText(expr.target) + "." + expr.name end if
-  if kind == "SafeMember" then return expressionText(expr.target) + "?." + expr.name end if
-  if kind == "Index" then return expressionText(expr.target) + "[" + expressionText(expr.index) + "]" end if
+  if kind == "TypeGuard" then return expressionText(expr.expr, modern_source) end if
+  if kind == "Member" then return expressionText(expr.target, modern_source) + "." + expr.name end if
+  if kind == "SafeMember" then return expressionText(expr.target, modern_source) + "?." + expr.name end if
+  if kind == "Index" then return expressionText(expr.target, modern_source) + "[" + expressionText(expr.index, modern_source) + "]" end if
   if kind == "ArrayLit" then
     values = []
     if len(expr.items) > 0 then
       for i = 0 to len(expr.items) - 1
-        values = values + [expressionText(expr.items[i])]
+        values = values + [expressionText(expr.items[i], modern_source)]
       end for
     end if
     return "[" + strings.join(values, ", ") + "]"
@@ -95,13 +118,20 @@ function expressionText(expr)
     if len(expr.args) > 0 then
       for i = 0 to len(expr.args) - 1
         prefix = ""
-        if typeof(expr.arg_names) == "array" and i < len(expr.arg_names) and typeof(expr.arg_names[i]) == "string" and expr.arg_names[i] != "" then prefix = expr.arg_names[i] + " = " end if
-        args = args + [prefix + expressionText(expr.args[i])]
+        if typeof(expr.arg_names) == "array" and i < len(expr.arg_names) and typeof(expr.arg_names[i]) == "string" and expr.arg_names[i] != "" then
+          if modern_source then prefix = _modernIdentifier(expr.arg_names[i]) + ": "
+          else prefix = expr.arg_names[i] + " = "
+          end if
+        end if
+        args = args + [prefix + expressionText(expr.args[i], modern_source)]
       end for
     end if
-    return expressionText(expr.callee) + "(" + strings.join(args, ", ") + ")"
+    return expressionText(expr.callee, modern_source) + "(" + strings.join(args, ", ") + ")"
   end if
-  if kind == "Lambda" then return "function(...) => ..." end if
+  if kind == "Lambda" then
+    if modern_source then return "dynamic (...) => ..." end if
+    return "function(...) => ..."
+  end if
   return "..."
 end function
 
@@ -335,7 +365,7 @@ end function
 
 /// Performs the '_functionParameters' step in MiniDoc's symbol-analysis pipeline.
 /// @internal
-function _functionParameters(node, doc)
+function _functionParameters(node, doc, modern_source = false)
   result = []
   count = len(node.params)
   if count == 0 then return result end if
@@ -348,7 +378,7 @@ function _functionParameters(node, doc)
     end if
     if typeof(node.param_optional) == "array" and i < len(node.param_optional) then optional = node.param_optional[i] == true end if
     if optional and type_name != "" then type_name = type_name + "?" end if
-    if typeof(node.param_defaults) == "array" and i < len(node.param_defaults) and typeof(node.param_defaults[i]) != "void" then default_value = expressionText(node.param_defaults[i]) end if
+    if typeof(node.param_defaults) == "array" and i < len(node.param_defaults) and typeof(node.param_defaults[i]) != "void" then default_value = expressionText(node.param_defaults[i], modern_source) end if
     variadic = typeof(node.variadic_index) == "int" and node.variadic_index == i
     description = comments.tagText(doc, "param", node.params[i])
     result = result + [model.ParameterDoc(node.params[i], type_name, optional, default_value, variadic, description)]
@@ -566,10 +596,18 @@ end function
 /// @internal
 function _addFunction(project, file, node, kind, prefix, namespace_name, container_id)
   doc = comments.documentationBefore(file.docs, file.processed_source, node._pos)
-  parameters = _functionParameters(node, doc)
+  parameters = _functionParameters(node, doc, util.isModernSource(file.path))
+  if util.isModernSource(file.path) then
+    for each default_item in modern_text.parameterDefaults(file, node._pos)
+      for each parameter in parameters
+        if parameter.name == default_item[0] then parameter.default_value = default_item[1] break end if
+      end for
+    end for
+  end if
   symbol_kind = kind
   symbol_name = node.name
   operator_symbol = _operatorSourceSymbol(node.name)
+  if util.isModernSource(file.path) and operator_symbol == "not" then operator_symbol = "!" end if
   signature = _functionSignature(node, parameters, symbol_name, symbol_kind)
   qualified_name = _qualified(prefix, symbol_name)
   if operator_symbol != "" then
@@ -578,6 +616,7 @@ function _addFunction(project, file, node, kind, prefix, namespace_name, contain
     signature = _operatorSignature(node, parameters, operator_symbol)
     qualified_name = _operatorQualifiedName(prefix, operator_symbol, parameters)
   end if
+  if util.isModernSource(file.path) then signature = modern_text.header(file, node._pos) end if
   modifiers = []
   // Operators are semantically static, but `static` is not part of their
   // source syntax and must not leak from the lowered FunctionDef node.
@@ -646,6 +685,7 @@ function _addExternFunction(project, file, node, prefix, namespace_name)
   signature = "extern function " + node.name + "(" + strings.join(pieces, ", ") + ") from \"" + node.dll + "\""
   if typeof(node.symbol_name) == "string" and node.symbol_name != "" then signature = signature + " symbol \"" + node.symbol_name + "\"" end if
   if return_type != "" then signature = signature + " returns " + return_type end if
+  if util.isModernSource(file.path) then signature = modern_text.header(file, node._pos) end if
   fn_sym = _addSymbol(project, file, "extern_function", node.name, _qualified(prefix, node.name), "", namespace_name, node._pos, signature, "", ["extern"], parameters, return_type, doc)
   _validateFunctionDoc(project, file, node, doc, parameters, return_type, fn_sym.internal, "extern_function")
   return fn_sym
@@ -657,6 +697,8 @@ function _addStruct(project, file, node, prefix, namespace_name)
   doc = comments.documentationBefore(file.docs, file.processed_source, node._pos)
   qualified_name = _qualified(prefix, node.name)
   is_extern = typeof(node._extern_field_types) == "array" and len(node._extern_field_types) > 0
+  modern_file = util.isModernSource(file.path)
+  if modern_file then is_extern = is_extern or modern_text.hasPrefix(file, node._pos, ["extern", "struct"]) end if
   kind = "struct"
   signature = "struct " + node.name
   modifiers = []
@@ -669,13 +711,18 @@ function _addStruct(project, file, node, prefix, namespace_name)
     if typeof(node.base) == "string" and node.base != "" then signature = signature + " extends " + node.base end if
   end if
   if typeof(node.interfaces) == "array" and len(node.interfaces) > 0 then signature = signature + " implements " + strings.join(node.interfaces, ", ") end if
+  if node.is_binary then signature = "binary " + signature modifiers = modifiers + ["binary"] end if
+  if modern_file then signature = modern_text.header(file, node._pos) end if
   type_sym = _addSymbol(project, file, kind, node.name, qualified_name, "", namespace_name, node._pos, signature, node.name, modifiers, [], "", doc)
 
   cursor = node._pos + len(node.name)
+  field_positions = []
+  if modern_file then field_positions = modern_text.memberPositions(file, node._pos) end if
   if len(node.fields) > 0 then
     for fi = 0 to len(node.fields) - 1
       field_name = node.fields[fi]
       field_pos = _findWord(file.processed_source, field_name, cursor, file.docs)
+      if modern_file then field_pos = modern_text.memberPosition(field_positions, field_name, field_pos) end if
       cursor = field_pos + len(field_name)
       field_doc = comments.documentationBefore(file.docs, file.processed_source, field_pos)
       field_type = ""
@@ -696,6 +743,7 @@ function _addStruct(project, file, node, prefix, namespace_name)
       if typeof(node.field_defaults) == "array" and fi < len(node.field_defaults) and typeof(node.field_defaults[fi]) != "void" then
         field_signature = field_signature + " = " + expressionText(node.field_defaults[fi])
       end if
+      if modern_file then field_signature = modern_text.header(file, field_pos, false, false) end if
       _addSymbol(project, file, "field", field_name, qualified_name + "." + field_name, type_sym.id, namespace_name, field_pos, field_signature, display_type, field_modifiers, [], "", field_doc)
     end for
   end if
@@ -716,7 +764,7 @@ function _addStruct(project, file, node, prefix, namespace_name)
       if typeof(node.abstract_methods) == "array" and util.containsString(node.abstract_methods, method.name) then method_modifiers = method_modifiers + ["abstract"] end if
       if typeof(node.final_methods) == "array" and util.containsString(node.final_methods, method.name) then method_modifiers = method_modifiers + ["final"] end if
       if len(method_modifiers) > 0 then
-        method_sym.signature = strings.join(method_modifiers, " ") + " " + method_sym.signature
+        if modern_file == false then method_sym.signature = strings.join(method_modifiers, " ") + " " + method_sym.signature end if
         method_sym.modifiers = method_modifiers + method_sym.modifiers
       end if
     end for
@@ -739,6 +787,7 @@ function _addInterface(project, file, node, prefix, namespace_name)
   qualified_name = _qualified(prefix, node.name)
   signature = "interface " + node.name
   if typeof(node.bases) == "array" and len(node.bases) > 0 then signature = signature + " extends " + strings.join(node.bases, ", ") end if
+  if util.isModernSource(file.path) then signature = modern_text.header(file, node._pos) end if
   interface_sym = _addSymbol(project, file, "interface", node.name, qualified_name, "", namespace_name, node._pos, signature, node.name, [], [], "", doc)
   if typeof(node.bases) == "array" and len(node.bases) > 0 then
     for bi = 0 to len(node.bases) - 1
@@ -748,6 +797,10 @@ function _addInterface(project, file, node, prefix, namespace_name)
   cursor = node._pos + len(node.name)
   if len(node.methods) > 0 then
     for i = 0 to len(node.methods) - 1
+      if util.isModernSource(file.path) then
+        _addFunction(project, file, node.methods[i], "interface_method", qualified_name, namespace_name, interface_sym.id)
+        continue
+      end if
       declaration_pos = _findWord(file.processed_source, "function", cursor, file.docs)
       if declaration_pos >= 0 then
         node.methods[i]._pos = declaration_pos
@@ -765,24 +818,37 @@ end function
 function _addEnum(project, file, node, prefix, namespace_name)
   doc = comments.documentationBefore(file.docs, file.processed_source, node._pos)
   qualified_name = _qualified(prefix, node.name)
-  enum_sym = _addSymbol(project, file, "enum", node.name, qualified_name, "", namespace_name, node._pos, "enum " + node.name, node.name, [], [], "", doc)
+  enum_signature = "enum " + node.name
+  if util.isModernSource(file.path) then enum_signature = modern_text.header(file, node._pos) end if
+  enum_sym = _addSymbol(project, file, "enum", node.name, qualified_name, "", namespace_name, node._pos, enum_signature, node.name, [], [], "", doc)
   cursor = node._pos + len(node.name)
+  variant_positions = []
+  if util.isModernSource(file.path) then variant_positions = modern_text.memberPositions(file, node._pos, true) end if
   next_number = 0
   if len(node.variants) == 0 then return enum_sym end if
   for i = 0 to len(node.variants) - 1
     variant_name = node.variants[i]
     variant_pos = _findWord(file.processed_source, variant_name, cursor, file.docs)
+    if util.isModernSource(file.path) then variant_pos = modern_text.memberPosition(variant_positions, variant_name, variant_pos) end if
     cursor = variant_pos + len(variant_name)
     variant_doc = comments.documentationBefore(file.docs, file.processed_source, variant_pos)
+    if util.isModernSource(file.path) then
+      variant_signature = modern_text.enumVariantHeader(file, variant_pos)
+      _addSymbol(project, file, "enum_variant", variant_name, qualified_name + "." + variant_name, enum_sym.id, namespace_name, variant_pos, variant_signature, node.name, [], [], "", variant_doc)
+      continue
+    end if
     value = ""
     if typeof(node.values[i]) != "void" then
-      value = expressionText(node.values[i])
-      if typeof(tools.ast_value(node.values[i])) == "int" then next_number = tools.ast_value(node.values[i]) + 1 end if
+      value = expressionText(node.values[i], util.isModernSource(file.path))
+      literal_value = try(tools.ast_value(node.values[i]))
+      if typeof(literal_value) == "int" then next_number = literal_value + 1 end if
     else
       value = "" + next_number
       next_number = next_number + 1
     end if
-    _addSymbol(project, file, "enum_variant", variant_name, qualified_name + "." + variant_name, enum_sym.id, namespace_name, variant_pos, variant_name + " = " + value, node.name, [], [], "", variant_doc)
+    variant_signature = variant_name + " = " + value
+    if util.isModernSource(file.path) then variant_signature = _modernIdentifier(variant_name) + " = " + value end if
+    _addSymbol(project, file, "enum_variant", variant_name, qualified_name + "." + variant_name, enum_sym.id, namespace_name, variant_pos, variant_signature, node.name, [], [], "", variant_doc)
   end for
   return enum_sym
 end function
@@ -800,7 +866,9 @@ function _walkDeclarations(project, file, body, namespace_name)
       child_namespace = _qualified(namespace_name, node.name)
       doc = comments.documentationBefore(file.docs, file.processed_source, node._pos)
       namespace_qname = _scope(file.package_name, child_namespace)
-      _addSymbol(project, file, "namespace", node.name, namespace_qname, "", child_namespace, node._pos, "namespace " + node.name, "", [], [], "", doc)
+      namespace_signature = "namespace " + node.name
+      if util.isModernSource(file.path) then namespace_signature = modern_text.header(file, node._pos) end if
+      _addSymbol(project, file, "namespace", node.name, namespace_qname, "", child_namespace, node._pos, namespace_signature, "", [], [], "", doc)
       _walkDeclarations(project, file, node.body, child_namespace)
     else if kind == "FunctionDef" then _addFunction(project, file, node, "function", prefix, namespace_name, "")
     else if kind == "StructDef" then _addStruct(project, file, node, prefix, namespace_name)
@@ -811,15 +879,18 @@ function _walkDeclarations(project, file, body, namespace_name)
       doc_const = comments.documentationBefore(file.docs, file.processed_source, node._pos)
       signature_const = "const " + node.name
       if tools.ast_kind(node.expr) == "VoidLit" then
-        signature_const = signature_const + " = void"
+        if util.isModernSource(file.path) then signature_const = signature_const + " = null"
+        else signature_const = signature_const + " = void"
+        end if
       else
-        const_value = expressionText(node.expr)
+        const_value = expressionText(node.expr, util.isModernSource(file.path))
         if typeof(const_value) == "string" then
           signature_const = signature_const + " = " + const_value
         else
           signature_const = signature_const + " = ..."
         end if
       end if
+      if util.isModernSource(file.path) then signature_const = modern_text.header(file, node._pos, false, false) end if
       _addSymbol(project, file, "constant", node.name, _qualified(prefix, node.name), "", namespace_name, node._pos, signature_const, "", [], [], "", doc_const)
     else if kind == "Assign" or kind == "SynchronizedDecl" then
       doc_global = comments.documentationBefore(file.docs, file.processed_source, node._pos)
@@ -836,6 +907,7 @@ function _walkDeclarations(project, file, body, namespace_name)
         declared_type = _typeName(node.declared_type, node.declared_optional)
         if declared_type != "" then signature_global = signature_global + " as " + declared_type end if
       end if
+      if util.isModernSource(file.path) then signature_global = modern_text.header(file, node._pos, true, false) end if
       _addSymbol(project, file, "global", global_name, _qualified(prefix, global_name), "", namespace_name, node._pos, signature_global, declared_type, global_modifiers, [], "", doc_global)
     end if
   end for

@@ -86,6 +86,16 @@ halstead
 
 [View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L63)
 
+<a id="field-field-minidoc-metrics-sourcemetricsdata-modern-tokens-modern-tokens-src-minidoc-metrics-ml-626298870"></a>
+### modern_tokens
+
+```ml
+modern_tokens
+```
+
+
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L64)
+
 <a id="field-field-minidoc-metrics-sourcemetricsdata-normalized-lines-normalized-lines-src-minidoc-metrics-ml-1695346620"></a>
 ### normalized_lines
 

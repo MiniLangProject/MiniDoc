@@ -91,6 +91,25 @@ Performs the '_parseBlock' step in MiniDoc's documentation-comment parser.
 
 [View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/doc_comments.ml#L81)
 
+<a id="function-function-minidoc-doc-comments-scanmodern-function-scanmodern-source-src-minidoc-doc-comments-ml-217271584"></a>
+### _scanModern
+
+```ml
+function _scanModern(source)
+```
+
+Scans Modern comments with lexical string protection and exact byte spans.
+
+A block comment may directly precede a declaration on the same line. Raw
+multiline strings and escaped quotes cannot introduce documentation blocks.
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `source` | `dynamic` | — | Original, conditionally preprocessed Modern source text. |
+
+
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/doc_comments.ml#L261)
+
 <a id="function-function-minidoc-doc-comments-striponespace-function-striponespace-value-src-minidoc-doc-comments-ml-2032218004"></a>
 ### _stripOneSpace
 
@@ -141,7 +160,7 @@ Finds and consumes the declaration documentation immediately before a source pos
 
 **Since:** `0.1.0`
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/doc_comments.ml#L288)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/doc_comments.ml#L392)
 
 <a id="function-function-minidoc-doc-comments-filedocumentation-function-filedocumentation-docs-src-minidoc-doc-comments-ml-859326424"></a>
 ### fileDocumentation
@@ -159,7 +178,7 @@ Combines all file-level documentation blocks into one document.
 
 **Since:** `0.1.0`
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/doc_comments.ml#L256)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/doc_comments.ml#L360)
 
 <a id="function-function-minidoc-doc-comments-hastag-function-hastag-doc-name-src-minidoc-doc-comments-ml-702183168"></a>
 ### hasTag
@@ -178,13 +197,13 @@ Reports whether a parsed documentation block contains a named tag.
 
 **Since:** `0.1.0`
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/doc_comments.ml#L324)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/doc_comments.ml#L428)
 
-<a id="function-function-minidoc-doc-comments-scan-function-scan-source-src-minidoc-doc-comments-ml-935505990"></a>
+<a id="function-function-minidoc-doc-comments-scan-function-scan-source-modern-source-false-src-minidoc-doc-comments-ml-1714938557"></a>
 ### scan
 
 ```ml
-function scan(source)
+function scan(source, modern_source = false)
 ```
 
 Scan documentation comments at the beginning of source lines. `///` is the explicit form; ordinary leading `//` comments are accepted for compatibility with established MiniLang projects. Markers inside strings remain ignored. Scans source text and returns all MiniDoc documentation blocks.
@@ -192,11 +211,12 @@ Scan documentation comments at the beginning of source lines. `///` is the expli
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
 | `source` | `dynamic` | — | MiniLang source text to scan. |
+| `modern_source` | `dynamic` | <code>false</code> | Apply Modern lexical and inline-comment rules when true. |
 
 
 **Since:** `0.1.0`
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/doc_comments.ml#L137)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/doc_comments.ml#L138)
 
 <a id="function-function-minidoc-doc-comments-tagtext-function-tagtext-doc-name-key-src-minidoc-doc-comments-ml-458302547"></a>
 ### tagText
@@ -216,4 +236,4 @@ Finds the text of a named documentation tag and optional key.
 
 **Since:** `0.1.0`
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/doc_comments.ml#L310)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/doc_comments.ml#L414)

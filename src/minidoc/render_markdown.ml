@@ -236,7 +236,9 @@ function _appendSymbol(writer, project, doc_symbol, heading_level)
   writer.appendString(" ")
   writer.appendString(doc_symbol.name)
   writer.appendString("\n\n")
-  writer.appendString("```ml\n")
+  if util.isModernSource(doc_symbol.file_path) then writer.appendString("```ml2\n")
+  else writer.appendString("```ml\n")
+  end if
   writer.appendString(doc_symbol.signature)
   writer.appendString("\n```\n\n")
   if doc_symbol.summary != "" then writer.appendString(doc_symbol.summary + "\n\n") end if

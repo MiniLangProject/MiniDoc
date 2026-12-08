@@ -2,6 +2,22 @@
 
 All notable changes to MiniDoc are documented in this file.
 
+## 0.5.0 — 2026-12-08
+
+- Add MiniLang Modern (`.ml2`) alongside Classic (`.ml`) using the shared 1.3.21
+  compiler frontends. Discover both extensions and resolve cross-dialect imports,
+  reporting dotted-path ambiguity across extensions and import roots.
+- Preserve original Modern declarations and parameter defaults in HTML and
+  Markdown, including type-first contracts, modifiers, escaped identifiers,
+  constructors, named arguments, operators, binary/extern layouts, and lambdas.
+- Attach Modern documentation using lexical string/comment boundaries and exact
+  declaration positions, including inline block comments and UTF-8/CRLF source.
+- Measure brace-based callable spans and Modern lexical source lines. Count
+  three-part `for` loops from their source structure, excluding generated control
+  variables and branches from complexity and statement counts.
+- Add mixed-syntax integration fixtures and a dedicated Modern metrics suite to
+  both build scripts; regenerate MiniDoc's HTML and Markdown API reference.
+
 ## 0.4.9 — 2026-11-26
 
 - Index graph entities, ownership, nodes, and edges while rendering relation

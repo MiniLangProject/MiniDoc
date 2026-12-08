@@ -15,6 +15,7 @@ Reachable from entry: **yes**
 - `minidoc/util.ml` as `util` → [src/minidoc/util.ml](File-src-minidoc-util-ml-1632979029.md)
 - `mlc/frontend.ml` as `frontend` → `../MiniLangCompilerML/mlc/frontend.ml` — external dependency
 - `mlc/minilang_parser.ml` as `parser` → `../MiniLangCompilerML/mlc/minilang_parser.ml` — external dependency
+- `mlc/modern_parser.ml` as `modern_parser` → `../MiniLangCompilerML/mlc/modern_parser.ml` — external dependency
 - `mlc/tools.ml` as `tools` → `../MiniLangCompilerML/mlc/tools.ml` — external dependency
 - `std/fs.ml` as `fs` → `../MiniLangCompilerML/std/fs.ml` — external dependency
 - `std/string.ml` as `strings` → `../MiniLangCompilerML/std/string.ml` — external dependency
@@ -39,7 +40,7 @@ Performs the '_collectTree' step in MiniDoc's source-loading pipeline.
 | `seen_dirs` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L70)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L71)
 
 <a id="function-function-minidoc-loader-diagnostic-function-diagnostic-project-severity-code-path-source-position-message-src-minidoc-loader-ml-1275705122"></a>
 ### _diagnostic
@@ -61,7 +62,7 @@ Performs the '_diagnostic' step in MiniDoc's source-loading pipeline.
 | `message` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L41)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L42)
 
 <a id="function-function-minidoc-loader-fileid-function-fileid-root-path-src-minidoc-loader-ml-1546862180"></a>
 ### _fileId
@@ -78,7 +79,7 @@ Performs the '_fileId' step in MiniDoc's source-loading pipeline.
 | `path` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L124)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L125)
 
 <a id="function-function-minidoc-loader-findfile-function-findfile-project-path-src-minidoc-loader-ml-1327082201"></a>
 ### _findFile
@@ -95,7 +96,7 @@ Performs the '_findFile' step in MiniDoc's source-loading pipeline.
 | `path` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L131)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L132)
 
 <a id="function-function-minidoc-loader-haslicenseheader-function-haslicenseheader-source-src-minidoc-loader-ml-1760738160"></a>
 ### _hasLicenseHeader
@@ -114,7 +115,7 @@ both a copyright notice and license wording within the first 4 KiB.
 | `source` | `dynamic` | — | MiniLang source text to inspect. |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L30)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L31)
 
 <a id="function-function-minidoc-loader-isexcluded-function-isexcluded-path-root-cfg-src-minidoc-loader-ml-38851632"></a>
 ### _isExcluded
@@ -132,7 +133,7 @@ Performs the '_isExcluded' step in MiniDoc's source-loading pipeline.
 | `cfg` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L51)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L52)
 
 <a id="function-function-minidoc-loader-isreachable-function-isreachable-reachable-paths-path-src-minidoc-loader-ml-228567034"></a>
 ### _isReachable
@@ -149,7 +150,7 @@ Performs the '_isReachable' step in MiniDoc's source-loading pipeline.
 | `path` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L217)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L237)
 
 <a id="function-function-minidoc-loader-loadimports-function-loadimports-project-file-queue-reachable-paths-src-minidoc-loader-ml-1451598457"></a>
 ### _loadImports
@@ -168,7 +169,7 @@ Performs the '_loadImports' step in MiniDoc's source-loading pipeline.
 | `reachable_paths` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L232)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L252)
 
 <a id="function-function-minidoc-loader-markreachable-function-markreachable-project-path-src-minidoc-loader-ml-663354929"></a>
 ### _markReachable
@@ -185,7 +186,7 @@ Performs the '_markReachable' step in MiniDoc's source-loading pipeline.
 | `path` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L223)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L243)
 
 <a id="function-function-minidoc-loader-parsefile-function-parsefile-project-path-reachable-src-minidoc-loader-ml-977724158"></a>
 ### _parseFile
@@ -203,7 +204,7 @@ Performs the '_parseFile' step in MiniDoc's source-loading pipeline.
 | `reachable` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L167)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L174)
 
 <a id="function-function-minidoc-loader-programpackage-function-programpackage-program-src-minidoc-loader-ml-12223177"></a>
 ### _programPackage
@@ -219,13 +220,13 @@ Performs the '_programPackage' step in MiniDoc's source-loading pipeline.
 | `program` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L113)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L114)
 
-<a id="function-function-minidoc-loader-resolveimport-function-resolveimport-request-importer-path-cfg-src-minidoc-loader-ml-117527558"></a>
+<a id="function-function-minidoc-loader-resolveimport-function-resolveimport-request-importer-path-cfg-module-name-void-src-minidoc-loader-ml-806592245"></a>
 ### _resolveImport
 
 ```ml
-function _resolveImport(request, importer_path, cfg)
+function _resolveImport(request, importer_path, cfg, module_name = void)
 ```
 
 Performs the '_resolveImport' step in MiniDoc's source-loading pipeline.
@@ -235,9 +236,10 @@ Performs the '_resolveImport' step in MiniDoc's source-loading pipeline.
 | `request` | `dynamic` | — |  |
 | `importer_path` | `dynamic` | — |  |
 | `cfg` | `dynamic` | — |  |
+| `module_name` | `dynamic` | <code>void</code> |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L141)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L142)
 
 <a id="function-function-minidoc-loader-discover-function-discover-cfg-src-minidoc-loader-ml-1100276789"></a>
 ### discover
@@ -255,7 +257,7 @@ Discovers source files selected by the effective configuration.
 
 **Since:** `0.1.0`
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L96)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L97)
 
 <a id="function-function-minidoc-loader-loadproject-function-loadproject-cfg-src-minidoc-loader-ml-285126779"></a>
 ### loadProject
@@ -273,4 +275,4 @@ Loads all selected files and reachable imports into a project model.
 
 **Since:** `0.1.0`
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L271)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/loader.ml#L291)

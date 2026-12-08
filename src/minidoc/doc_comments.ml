@@ -133,9 +133,11 @@ end function
 // with established MiniLang projects. Markers inside strings remain ignored.
 /// Scans source text and returns all MiniDoc documentation blocks.
 /// @param source MiniLang source text to scan.
+/// @param modern_source Apply Modern lexical and inline-comment rules when true.
 /// @since 0.1.0
-function scan(source)
+function scan(source, modern_source = false)
   if typeof(source) != "string" then return [] end if
+  if modern_source then return _scanModern(source) end if
   lines = strings.split(source, "\n")
   docs = []
   offset = 0
@@ -247,6 +249,108 @@ function scan(source)
   if in_block then
     docs = docs + [_parseBlock(block_kind, block_start, len(source), block_start_line, len(lines), block_lines)]
   end if
+  return docs
+end function
+
+/// Scans Modern comments with lexical string protection and exact byte spans.
+///
+/// A block comment may directly precede a declaration on the same line. Raw
+/// multiline strings and escaped quotes cannot introduce documentation blocks.
+/// @param source Original, conditionally preprocessed Modern source text.
+/// @internal
+function _scanModern(source)
+  docs = []
+  cursor = 0
+  line = 1
+  line_start = 0
+  in_string = false
+  escaped = false
+  pending_kind = ""
+  pending_start = 0
+  pending_end = 0
+  pending_start_line = 0
+  pending_end_line = 0
+  pending_lines = []
+  while cursor < len(source)
+    ch = source[cursor]
+    if in_string then
+      if escaped then escaped = false
+      else if ch == "\\" then escaped = true
+      else if ch == "\"" then in_string = false
+      end if
+      if ch == "\n" then line = line + 1 line_start = cursor + 1 end if
+      cursor = cursor + 1
+      continue
+    end if
+    if ch == "\n" then line = line + 1 line_start = cursor + 1 cursor = cursor + 1 continue end if
+    if util.isWhitespaceChar(ch) then cursor = cursor + 1 continue end if
+    if ch == "/" and cursor + 1 < len(source) and source[cursor + 1] == "/" then
+      end_pos = cursor + 2
+      while end_pos < len(source) and source[end_pos] != "\n"
+        end_pos = end_pos + 1
+      end while
+      marker = 2
+      kind = "declaration"
+      explicit = false
+      if cursor + 2 < len(source) then
+        if source[cursor + 2] == "/" then marker = 3 explicit = true
+        else if source[cursor + 2] == "!" then marker = 3 kind = "file" explicit = true
+        end if
+      end if
+      if explicit or util.onlyWhitespace(source, line_start, cursor) then
+        if pending_kind != "" and (pending_kind != kind or line != pending_end_line + 1) then
+          docs = _finishPending(docs, pending_kind, pending_start, pending_end, pending_start_line, pending_end_line, pending_lines)
+          pending_kind = ""
+          pending_lines = []
+        end if
+        if pending_kind == "" then
+          pending_kind = kind
+          pending_start = cursor
+          pending_start_line = line
+        end if
+        pending_end = end_pos
+        pending_end_line = line
+        pending_lines = pending_lines + [_stripOneSpace(strings.rtrim(strings.substr(source, cursor + marker, end_pos - cursor - marker)))]
+      end if
+      cursor = end_pos
+      continue
+    end if
+    if pending_kind != "" then
+      docs = _finishPending(docs, pending_kind, pending_start, pending_end, pending_start_line, pending_end_line, pending_lines)
+      pending_kind = ""
+      pending_lines = []
+    end if
+    if ch == "/" and cursor + 1 < len(source) and source[cursor + 1] == "*" then
+      block_start = cursor
+      block_line = line
+      kind = "declaration"
+      marker = 2
+      if cursor + 2 < len(source) then
+        if source[cursor + 2] == "*" and (cursor + 3 >= len(source) or source[cursor + 3] != "/") then marker = 3
+        else if source[cursor + 2] == "!" then marker = 3 kind = "file"
+        end if
+      end if
+      cursor = cursor + marker
+      content_start = cursor
+      while cursor < len(source)
+        if source[cursor] == "*" and cursor + 1 < len(source) and source[cursor + 1] == "/" then break end if
+        if source[cursor] == "\n" then line = line + 1 line_start = cursor + 1 end if
+        cursor = cursor + 1
+      end while
+      content = strings.substr(source, content_start, cursor - content_start)
+      if cursor < len(source) then cursor = cursor + 2 end if
+      raw_lines = strings.split(content, "\n")
+      clean_lines = []
+      for each raw_line in raw_lines
+        clean_lines = clean_lines + [_cleanBlockLine(raw_line)]
+      end for
+      docs = docs + [_parseBlock(kind, block_start, cursor, block_line, line, clean_lines)]
+      continue
+    end if
+    if ch == "\"" then in_string = true escaped = false end if
+    cursor = cursor + 1
+  end while
+  if pending_kind != "" then docs = _finishPending(docs, pending_kind, pending_start, pending_end, pending_start_line, pending_end_line, pending_lines) end if
   return docs
 end function
 

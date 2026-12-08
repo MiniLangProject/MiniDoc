@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: Apache-2.0
+//! Exercises Modern declaration and default-expression spellings.
+package signatures;
+
+/// Represents a native declaration without fields.
+extern struct Empty { }
+/// Keeps an extern type with minimal whitespace and an escaped name.
+extern struct@dynamic { i32 number; }
+/// Keeps a zero-field extern type with minimal whitespace.
+extern struct@checked { }
+/// Stores a native integer coordinate.
+extern struct Point { i32 x; }
+/// Fetches a native point through an output parameter.
+extern bool getPoint(out Point point) from "example.dll" symbol "get_point";
+
+/// Uses an escaped type identifier.
+struct @new
+{
+    /// Stores an escaped field identifier.
+    int @null;
+    /// Keeps assembly braces inside a field initializer.
+    int calculated = asm x64<int>() { mov result, 1; };
+    /// Places a field after an assembly initializer.
+    int afterAssembly = 2;
+}
+
+/// Uses escaped enum and variant identifiers.
+enum @null { @new = 2, @do }
+/// Keeps negative values and implicit successors in source form.
+enum ErrorCode { Missing = -1, Found }
+/// Preserves precedence in explicit constant expressions.
+enum Calculated { First = 2 * (3 + 4), Second }
+/// Preserves escaped member references in enum expressions.
+enum Reference { Item = @null.@new }
+
+/// Keeps escaped namespaces in source signatures.
+namespace @foreach
+{
+    /// Uses an escaped function name.
+    int @do(int value = 2) { return value; }
+}
+
+/// Includes an optional type, constructor default, and variadic contract.
+dynamic typed(@new? value = new @new(@null: 2), dynamic ...rest) { return value; }
+/// Preserves optional null defaults.
+dynamic optional(@new? value = null) { return value; }
+/// Preserves arrays and nested commas in parameter defaults.
+array<int> arrays(array<int> values = array<int>([1, 2])) { return values; }
+/// Preserves anonymous-function defaults without consuming the callable body.
+dynamic callback(dynamic fn = int (int n) => n + 1) { return fn; }
+/// Keeps assembly statement separators inside a parameter default.
+int assembly(int n = asm x64<int>() { mov result, 1; }) { return n; }
+/// Combines source-level callable modifiers.
+inline synchronized int decorated(int n = 1) { return n; }
+/// Documents asynchronous callable modifiers.
+async int concurrent(int value) { return value; }
+/// Preserves untyped synchronized bindings.
+synchronized counter = 0;
+/// Keeps inferred bindings in the Modern vocabulary.
+dynamic text = "<tag>&";
+
+// UTF-8 punctuation before the declaration checks human-readable columns.
+/** Grüße 🙂. */ int located = 1;
+
+#option bool ENABLED = true
+#if ENABLED && !defined(DISABLED)
+/// Selects the Modern logical compile-time branch.
+int active() { return 1; }
+#else
+this is deliberately invalid inactive syntax
+#endif

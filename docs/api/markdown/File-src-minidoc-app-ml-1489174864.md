@@ -187,11 +187,11 @@ Executes the command-line workflow and returns a process exit code.
 
 [View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/app.ml#L184)
 
-<a id="constant-constant-minidoc-app-version-const-version-0-4-9-src-minidoc-app-ml-1825503867"></a>
+<a id="constant-constant-minidoc-app-version-const-version-0-5-0-src-minidoc-app-ml-2124040151"></a>
 ### VERSION
 
 ```ml
-const VERSION = "0.4.9"
+const VERSION = "0.5.0"
 ```
 
 Semantic version embedded in generated output and CLI messages.

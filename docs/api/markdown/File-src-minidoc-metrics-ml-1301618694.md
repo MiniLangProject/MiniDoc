@@ -19,11 +19,11 @@ Reachable from entry: **yes**
 
 ## Declarations
 
-<a id="function-function-minidoc-metrics-accumulatehalstead-function-accumulatehalstead-accumulator-source-src-minidoc-metrics-ml-2018900496"></a>
+<a id="function-function-minidoc-metrics-accumulatehalstead-function-accumulatehalstead-accumulator-source-modern-false-src-minidoc-metrics-ml-1160026903"></a>
 ### _accumulateHalstead
 
 ```ml
-function _accumulateHalstead(accumulator, source)
+function _accumulateHalstead(accumulator, source, modern = false)
 ```
 
 Performs the '_accumulateHalstead' step in MiniDoc's metrics pipeline.
@@ -32,15 +32,16 @@ Performs the '_accumulateHalstead' step in MiniDoc's metrics pipeline.
 | --- | --- | --- | --- |
 | `accumulator` | `dynamic` | — |  |
 | `source` | `dynamic` | — |  |
+| `modern` | `dynamic` | <code>false</code> |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L111)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L125)
 
-<a id="function-function-minidoc-metrics-appendfunctionandnested-function-appendfunctionandnested-project-file-normalized-lines-node-output-src-minidoc-metrics-ml-283899290"></a>
+<a id="function-function-minidoc-metrics-appendfunctionandnested-function-appendfunctionandnested-project-file-normalized-lines-node-output-modern-tokens-void-src-minidoc-metrics-ml-1877415263"></a>
 ### _appendFunctionAndNested
 
 ```ml
-function _appendFunctionAndNested(project, file, normalized_lines, node, output)
+function _appendFunctionAndNested(project, file, normalized_lines, node, output, modern_tokens = void)
 ```
 
 Performs the '_appendFunctionAndNested' step in MiniDoc's metrics pipeline.
@@ -52,15 +53,16 @@ Performs the '_appendFunctionAndNested' step in MiniDoc's metrics pipeline.
 | `normalized_lines` | `dynamic` | — |  |
 | `node` | `dynamic` | — |  |
 | `output` | `dynamic` | — |  |
+| `modern_tokens` | `dynamic` | <code>void</code> |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L614)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L763)
 
-<a id="function-function-minidoc-metrics-appendfunctionmetric-function-appendfunctionmetric-project-file-normalized-lines-node-output-src-minidoc-metrics-ml-854357784"></a>
+<a id="function-function-minidoc-metrics-appendfunctionmetric-function-appendfunctionmetric-project-file-normalized-lines-node-output-modern-tokens-void-src-minidoc-metrics-ml-2050506317"></a>
 ### _appendFunctionMetric
 
 ```ml
-function _appendFunctionMetric(project, file, normalized_lines, node, output)
+function _appendFunctionMetric(project, file, normalized_lines, node, output, modern_tokens = void)
 ```
 
 Performs the '_appendFunctionMetric' step in MiniDoc's metrics pipeline.
@@ -72,9 +74,10 @@ Performs the '_appendFunctionMetric' step in MiniDoc's metrics pipeline.
 | `normalized_lines` | `dynamic` | — |  |
 | `node` | `dynamic` | — |  |
 | `output` | `dynamic` | — |  |
+| `modern_tokens` | `dynamic` | <code>void</code> |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L548)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L692)
 
 <a id="function-function-minidoc-metrics-asmbranches-function-asmbranches-expr-src-minidoc-metrics-ml-347559296"></a>
 ### _asmBranches
@@ -90,7 +93,7 @@ Counts conditional control-flow edges in a typed inline-assembly expression.
 | `expr` | `dynamic` | — | Expression to inspect, including nested assembly expressions. |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L318)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L381)
 
 <a id="function-function-minidoc-metrics-booleanoperators-function-booleanoperators-expr-src-minidoc-metrics-ml-643365584"></a>
 ### _booleanOperators
@@ -106,7 +109,7 @@ Performs the '_booleanOperators' step in MiniDoc's metrics pipeline.
 | `expr` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L280)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L343)
 
 <a id="function-function-minidoc-metrics-calculateduplicates-function-calculateduplicates-sources-src-minidoc-metrics-ml-1078932023"></a>
 ### _calculateDuplicates
@@ -122,13 +125,13 @@ Performs the '_calculateDuplicates' step in MiniDoc's metrics pipeline.
 | `sources` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L675)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L824)
 
-<a id="function-function-minidoc-metrics-collectfunctions-function-collectfunctions-project-file-normalized-lines-body-output-src-minidoc-metrics-ml-796792166"></a>
+<a id="function-function-minidoc-metrics-collectfunctions-function-collectfunctions-project-file-normalized-lines-body-output-modern-tokens-void-src-minidoc-metrics-ml-1775901011"></a>
 ### _collectFunctions
 
 ```ml
-function _collectFunctions(project, file, normalized_lines, body, output)
+function _collectFunctions(project, file, normalized_lines, body, output, modern_tokens = void)
 ```
 
 Performs the '_collectFunctions' step in MiniDoc's metrics pipeline.
@@ -140,9 +143,10 @@ Performs the '_collectFunctions' step in MiniDoc's metrics pipeline.
 | `normalized_lines` | `dynamic` | — |  |
 | `body` | `dynamic` | — |  |
 | `output` | `dynamic` | — |  |
+| `modern_tokens` | `dynamic` | <code>void</code> |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L621)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L770)
 
 <a id="function-function-minidoc-metrics-commentflags-function-commentflags-source-src-minidoc-metrics-ml-366355676"></a>
 ### _commentFlags
@@ -158,7 +162,7 @@ Performs the '_commentFlags' step in MiniDoc's metrics pipeline.
 | `source` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L190)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L246)
 
 <a id="function-function-minidoc-metrics-complexity-function-complexity-body-src-minidoc-metrics-ml-1173839345"></a>
 ### _complexity
@@ -174,7 +178,7 @@ Performs the '_complexity' step in MiniDoc's metrics pipeline.
 | `body` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L445)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L542)
 
 <a id="function-function-minidoc-metrics-coveragemetric-function-coveragemetric-documented-total-src-minidoc-metrics-ml-216051785"></a>
 ### _coverageMetric
@@ -191,7 +195,7 @@ Creates one rounded documentation-coverage metric.
 | `total` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L785)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L934)
 
 <a id="function-function-minidoc-metrics-duplicatedlinecount-function-duplicatedlinecount-source-data-src-minidoc-metrics-ml-1920902583"></a>
 ### _duplicatedLineCount
@@ -207,7 +211,7 @@ Performs the '_duplicatedLineCount' step in MiniDoc's metrics pipeline.
 | `source_data` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L733)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L882)
 
 <a id="function-function-minidoc-metrics-findfunctionsymbol-function-findfunctionsymbol-project-file-id-position-src-minidoc-metrics-ml-877065609"></a>
 ### _findFunctionSymbol
@@ -225,7 +229,7 @@ Performs the '_findFunctionSymbol' step in MiniDoc's metrics pipeline.
 | `position` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L452)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L549)
 
 <a id="function-function-minidoc-metrics-finishhalstead-function-finishhalstead-accumulator-src-minidoc-metrics-ml-1252759367"></a>
 ### _finishHalstead
@@ -241,7 +245,7 @@ Performs the '_finishHalstead' step in MiniDoc's metrics pipeline.
 | `accumulator` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L134)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L148)
 
 <a id="function-function-minidoc-metrics-functionendline-function-functionendline-normalized-lines-start-line-src-minidoc-metrics-ml-1697392997"></a>
 ### _functionEndLine
@@ -258,7 +262,7 @@ Performs the '_functionEndLine' step in MiniDoc's metrics pipeline.
 | `start_line` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L482)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L579)
 
 <a id="function-function-minidoc-metrics-functiontotals-function-functiontotals-function-metrics-file-id-src-minidoc-metrics-ml-667394573"></a>
 ### _functionTotals
@@ -275,13 +279,13 @@ Performs the '_functionTotals' step in MiniDoc's metrics pipeline.
 | `file_id` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L745)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L894)
 
-<a id="function-function-minidoc-metrics-halstead-function-halstead-source-src-minidoc-metrics-ml-1602355904"></a>
+<a id="function-function-minidoc-metrics-halstead-function-halstead-source-modern-false-src-minidoc-metrics-ml-678360487"></a>
 ### _halstead
 
 ```ml
-function _halstead(source)
+function _halstead(source, modern = false)
 ```
 
 Performs the '_halstead' step in MiniDoc's metrics pipeline.
@@ -289,9 +293,10 @@ Performs the '_halstead' step in MiniDoc's metrics pipeline.
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
 | `source` | `dynamic` | — |  |
+| `modern` | `dynamic` | <code>false</code> |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L161)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L175)
 
 <a id="function-function-minidoc-metrics-isdocumentable-function-isdocumentable-doc-symbol-src-minidoc-metrics-ml-143533948"></a>
 ### _isDocumentable
@@ -307,7 +312,7 @@ Performs the '_isDocumentable' step in MiniDoc's metrics pipeline.
 | `doc_symbol` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L769)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L918)
 
 <a id="function-function-minidoc-metrics-isdocumentablecallable-function-isdocumentablecallable-doc-symbol-src-minidoc-metrics-ml-755917228"></a>
 ### _isDocumentableCallable
@@ -323,7 +328,7 @@ Returns whether a symbol contributes parameter contracts to public API coverage.
 | `doc_symbol` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L777)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L926)
 
 <a id="function-function-minidoc-metrics-ismeasuredfile-function-ismeasuredfile-project-file-src-minidoc-metrics-ml-1753902428"></a>
 ### _isMeasuredFile
@@ -340,7 +345,23 @@ Performs the '_isMeasuredFile' step in MiniDoc's metrics pipeline.
 | `file` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L793)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L942)
+
+<a id="function-function-minidoc-metrics-ismodern-function-ismodern-file-src-minidoc-metrics-ml-1916946181"></a>
+### _isModern
+
+```ml
+function _isModern(file)
+```
+
+Reports whether a file uses the Modern source spelling.
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `file` | `dynamic` | — |  |
+
+
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L91)
 
 <a id="function-function-minidoc-metrics-maintainability-function-maintainability-volume-cyclomatic-source-lines-src-minidoc-metrics-ml-27050618"></a>
 ### _maintainability
@@ -358,7 +379,7 @@ Performs the '_maintainability' step in MiniDoc's metrics pipeline.
 | `source_lines` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L536)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L680)
 
 <a id="function-function-minidoc-metrics-markwindow-function-markwindow-source-data-start-count-src-minidoc-metrics-ml-1506590456"></a>
 ### _markWindow
@@ -376,7 +397,58 @@ Performs the '_markWindow' step in MiniDoc's metrics pipeline.
 | `count` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L651)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L800)
+
+<a id="function-function-minidoc-metrics-moderncforparts-function-moderncforparts-statement-src-minidoc-metrics-ml-666650252"></a>
+### _modernCForParts
+
+```ml
+function _modernCForParts(statement)
+```
+
+Recovers one source for-loop from the Modern frontend's scoped lowering. The hidden flag cannot be written in source; ordinary user If/While trees therefore retain their independent decisions and nesting.
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `statement` | `dynamic` | — |  |
+
+
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L436)
+
+<a id="function-function-minidoc-metrics-modernfunctionslice-function-modernfunctionslice-source-start-pos-tokens-src-minidoc-metrics-ml-1407619397"></a>
+### _modernFunctionSlice
+
+```ml
+function _modernFunctionSlice(source, start_pos, tokens)
+```
+
+Extracts exactly one Modern callable, including a same-line body, without treating braces in strings, comments or parameter-default ASM as its body.
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `source` | `dynamic` | — |  |
+| `start_pos` | `dynamic` | — |  |
+| `tokens` | `dynamic` | — |  |
+
+
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L634)
+
+<a id="function-function-minidoc-metrics-modernnormalizedlines-function-modernnormalizedlines-source-tokens-src-minidoc-metrics-ml-1018597204"></a>
+### _modernNormalizedLines
+
+```ml
+function _modernNormalizedLines(source, tokens)
+```
+
+Places Modern tokens on their physical source lines. Modern has no NL tokens; comments and multiline string operands still occupy their original lines.
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `source` | `dynamic` | — |  |
+| `tokens` | `dynamic` | — |  |
+
+
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L182)
 
 <a id="function-function-minidoc-metrics-newhalsteadaccumulator-function-newhalsteadaccumulator-src-minidoc-metrics-ml-495882533"></a>
 ### _newHalsteadAccumulator
@@ -388,13 +460,13 @@ function _newHalsteadAccumulator()
 Performs the '_newHalsteadAccumulator' step in MiniDoc's metrics pipeline.
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L83)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L97)
 
-<a id="function-function-minidoc-metrics-normalizedlines-function-normalizedlines-source-src-minidoc-metrics-ml-623941354"></a>
+<a id="function-function-minidoc-metrics-normalizedlines-function-normalizedlines-source-modern-false-tokens-void-src-minidoc-metrics-ml-946034210"></a>
 ### _normalizedLines
 
 ```ml
-function _normalizedLines(source)
+function _normalizedLines(source, modern = false, tokens = void)
 ```
 
 Performs the '_normalizedLines' step in MiniDoc's metrics pipeline.
@@ -402,9 +474,11 @@ Performs the '_normalizedLines' step in MiniDoc's metrics pipeline.
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
 | `source` | `dynamic` | — |  |
+| `modern` | `dynamic` | <code>false</code> |  |
+| `tokens` | `dynamic` | <code>void</code> |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L167)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L222)
 
 <a id="function-function-minidoc-metrics-recordoperand-function-recordoperand-accumulator-value-src-minidoc-metrics-ml-2035509488"></a>
 ### _recordOperand
@@ -421,7 +495,7 @@ Performs the '_recordOperand' step in MiniDoc's metrics pipeline.
 | `value` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L100)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L114)
 
 <a id="function-function-minidoc-metrics-recordoperator-function-recordoperator-accumulator-value-src-minidoc-metrics-ml-1977189644"></a>
 ### _recordOperator
@@ -438,7 +512,7 @@ Performs the '_recordOperator' step in MiniDoc's metrics pipeline.
 | `value` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L89)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L103)
 
 <a id="function-function-minidoc-metrics-round2-function-round2-value-src-minidoc-metrics-ml-954408678"></a>
 ### _round2
@@ -454,7 +528,7 @@ Performs the '_round2' step in MiniDoc's metrics pipeline.
 | `value` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L68)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L69)
 
 <a id="function-function-minidoc-metrics-sourcedata-function-sourcedata-file-src-minidoc-metrics-ml-963878849"></a>
 ### _sourceData
@@ -470,7 +544,7 @@ Performs the '_sourceData' step in MiniDoc's metrics pipeline.
 | `file` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L248)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L304)
 
 <a id="function-function-minidoc-metrics-sourcedatabyid-function-sourcedatabyid-sources-file-id-src-minidoc-metrics-ml-1425402771"></a>
 ### _sourceDataById
@@ -487,7 +561,7 @@ Performs the '_sourceDataById' step in MiniDoc's metrics pipeline.
 | `file_id` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L641)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L790)
 
 <a id="function-function-minidoc-metrics-sourcelines-function-sourcelines-source-src-minidoc-metrics-ml-1184977954"></a>
 ### _sourceLines
@@ -503,7 +577,7 @@ Performs the '_sourceLines' step in MiniDoc's metrics pipeline.
 | `source` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L500)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L597)
 
 <a id="function-function-minidoc-metrics-sourceslice-function-sourceslice-source-start-line-end-line-src-minidoc-metrics-ml-2074663469"></a>
 ### _sourceSlice
@@ -521,7 +595,24 @@ Performs the '_sourceSlice' step in MiniDoc's metrics pipeline.
 | `end_line` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L517)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L614)
+
+<a id="function-function-minidoc-metrics-sourcetokens-function-sourcetokens-source-modern-src-minidoc-metrics-ml-618232581"></a>
+### _sourceTokens
+
+```ml
+function _sourceTokens(source, modern)
+```
+
+Selects source-level tokens without reparsing or lowering declarations.
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `source` | `dynamic` | — |  |
+| `modern` | `dynamic` | — |  |
+
+
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L84)
 
 <a id="function-function-minidoc-metrics-startsfunction-function-startsfunction-line-src-minidoc-metrics-ml-1539691709"></a>
 ### _startsFunction
@@ -537,7 +628,7 @@ Performs the '_startsFunction' step in MiniDoc's metrics pipeline.
 | `line` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L458)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L555)
 
 <a id="function-function-minidoc-metrics-startsoperator-function-startsoperator-line-src-minidoc-metrics-ml-84289733"></a>
 ### _startsOperator
@@ -553,7 +644,7 @@ Reports whether a normalized line starts a user-defined operator.
 | `line` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L475)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L572)
 
 <a id="function-function-minidoc-metrics-tokenvalue-function-tokenvalue-tokens-index-src-minidoc-metrics-ml-437919237"></a>
 ### _tokenValue
@@ -570,7 +661,7 @@ Performs the '_tokenValue' step in MiniDoc's metrics pipeline.
 | `index` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L74)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L75)
 
 <a id="function-function-minidoc-metrics-touchnesting-function-touchnesting-accumulator-nesting-src-minidoc-metrics-ml-1877717551"></a>
 ### _touchNesting
@@ -587,7 +678,7 @@ Performs the '_touchNesting' step in MiniDoc's metrics pipeline.
 | `nesting` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L364)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L427)
 
 <a id="function-function-minidoc-metrics-walkcomplexity-function-walkcomplexity-body-accumulator-nesting-src-minidoc-metrics-ml-286232695"></a>
 ### _walkComplexity
@@ -605,13 +696,13 @@ Performs the '_walkComplexity' step in MiniDoc's metrics pipeline.
 | `nesting` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L371)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L455)
 
-<a id="function-function-minidoc-metrics-walknestedfunctions-function-walknestedfunctions-project-file-normalized-lines-body-output-src-minidoc-metrics-ml-853314118"></a>
+<a id="function-function-minidoc-metrics-walknestedfunctions-function-walknestedfunctions-project-file-normalized-lines-body-output-modern-tokens-void-src-minidoc-metrics-ml-48553203"></a>
 ### _walkNestedFunctions
 
 ```ml
-function _walkNestedFunctions(project, file, normalized_lines, body, output)
+function _walkNestedFunctions(project, file, normalized_lines, body, output, modern_tokens = void)
 ```
 
 Performs the '_walkNestedFunctions' step in MiniDoc's metrics pipeline.
@@ -623,9 +714,10 @@ Performs the '_walkNestedFunctions' step in MiniDoc's metrics pipeline.
 | `normalized_lines` | `dynamic` | — |  |
 | `body` | `dynamic` | — |  |
 | `output` | `dynamic` | — |  |
+| `modern_tokens` | `dynamic` | <code>void</code> |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L582)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L731)
 
 <a id="function-function-minidoc-metrics-windowfingerprint-function-windowfingerprint-lines-start-count-src-minidoc-metrics-ml-470461909"></a>
 ### _windowFingerprint
@@ -643,7 +735,7 @@ Performs the '_windowFingerprint' step in MiniDoc's metrics pipeline.
 | `count` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L661)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L810)
 
 <a id="function-function-minidoc-metrics-calculate-function-calculate-project-src-minidoc-metrics-ml-1071316968"></a>
 ### calculate
@@ -661,7 +753,7 @@ Calculates project, file, and function metrics for an analyzed project.
 
 **Since:** `0.2.0`
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L800)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/metrics.ml#L949)
 
 <a id="constant-constant-minidoc-metrics-clone-detail-limit-const-clone-detail-limit-200-src-minidoc-metrics-ml-1708870366"></a>
 ### CLONE_DETAIL_LIMIT

@@ -18,6 +18,13 @@ On Linux, run:
 
 The Windows script accepts `-Compiler C:\path\to\mlc_win64.exe`. On Linux, set `MINILANG_COMPILER` when the compiler executable is not in the default sibling checkout.
 
+Use the MiniLang 1.3.21 compiler/frontend sources. Both build scripts execute
+`tests/runtests.ml`, `tests/modern_syntax.ml`, and `tests/modern_metrics.ml`.
+Changes to discovery, comments, declarations, rendering, or metrics should keep
+Classic and Modern fixtures passing. Parse through the compiler frontends;
+source-token helpers may preserve presentation and locations but must not
+introduce a competing language grammar.
+
 ## Source and documentation conventions
 
 - Keep source, comments, diagnostics, tests, and documentation in English.

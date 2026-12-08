@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+//! A Modern helper reached by dotted and explicit imports.
+package sample.helper;
+/// Doubles an integer.
+/// @param value Input value.
+/// @returns Twice the value.
+int twice(int value) { return value * 2; }

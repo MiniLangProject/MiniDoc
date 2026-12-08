@@ -1,0 +1,95 @@
+// SPDX-License-Identifier: Apache-2.0
+package metrics.modern;
+
+/// Returns one without consuming the next same-line declaration.
+dynamic one() { return 1; } dynamic two() { return 2; }
+
+/// Counts a source loop and its condition, excluding generated control flow.
+dynamic cfor(int limit)
+{
+    for (int i = 0; i < limit && limit > 0; i++)
+    {
+        if (i == 2) { continue; }
+    }
+    return 0;
+}
+
+/// Preserves loop nesting through two generated control-flow wrappers.
+dynamic nested()
+{
+    for (int outer = 0; outer < 2; outer++)
+    {
+        for (int inner = 0; inner < 3; inner++)
+        {
+            if (inner == 1) { continue; }
+        }
+    }
+}
+
+/// Covers the unchanged source loop alternatives.
+dynamic alternatives(dynamic values)
+{
+    foreach (item in values) { if (item > 0) { break; } }
+    for (i in 0..=2) { }
+    while (false) { }
+    do { } while (false);
+    return 0;
+}
+
+/// Keeps nested declarations in their own complexity scopes.
+dynamic outer()
+{
+    dynamic inner() { if (true) { return 1; } return 0; }
+    for (int i = 0; i < 2; i++) { inner(); }
+    return inner();
+}
+
+/// Counts a conditional ASM jump as one source decision.
+int assembly(int value)
+{
+    return asm x64<int>(in int value)
+    {
+        cmp value, 0;
+        je zero;
+        mov result, 1;
+        jmp done;
+        label zero;
+        mov result, 0;
+        label done;
+    };
+}
+
+/// Ignores default-expression braces while finding the real function body.
+dynamic defaults(
+    dynamic text = "} not a body {",
+    dynamic value = asm x64<int>() { mov result, 1; }
+)
+{
+    /* } fake closing brace */
+    return value;
+}
+
+/// Keeps blank and brace-containing lines inside a string as source lines.
+dynamic literal()
+{
+    return "first {
+
+last }";
+}
+
+/// Supplies same-line class methods for source-span checks.
+class Counter
+{
+    int value = 0;
+    int first() { return value; } int second() { for (int i = 0; i < 2; i++) { value++; } return value; }
+}
+
+/// Preserves operator source positions and source complexity.
+struct Count
+{
+    int value;
+    Count operator +(Count left, Count right) { return Count(left.value + right.value); }
+}
+
+/// Interface signatures are excluded from executable function metrics.
+interface Reader { int read(); }

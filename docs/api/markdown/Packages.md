@@ -11,6 +11,7 @@
 - [minidoc.loader](Package-minidoc-loader-169659273.md)
 - [minidoc.metrics](Package-minidoc-metrics-1878134155.md)
 - [minidoc.model](Package-minidoc-model-1757954315.md)
+- [minidoc.modern_source](Package-minidoc-modern-source-1880779367.md)
 - [minidoc.ordering](Package-minidoc-ordering-2126525242.md)
 - [minidoc.render_html](Package-minidoc-render-html-901266858.md)
 - [minidoc.render_markdown](Package-minidoc-render-markdown-318513754.md)

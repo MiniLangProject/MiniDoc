@@ -1,0 +1,11 @@
+[project]
+name = "Modern syntax fixture"
+entry = "main.ml2"
+source_roots = ["."]
+[documentation]
+strict = true
+[output]
+include_timestamp = false
+[links]
+repository = "https://github.com/example/project"
+ref = "main"

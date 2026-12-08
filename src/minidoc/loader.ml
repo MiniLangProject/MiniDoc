@@ -16,6 +16,7 @@ import std.fs as fs
 import std.string as strings
 import mlc.frontend as frontend
 import mlc.minilang_parser as parser
+import mlc.modern_parser as modern_parser
 import mlc.tools as tools
 import minidoc.doc_comments as comments
 import minidoc.model as model
@@ -83,7 +84,7 @@ function _collectTree(path, root, cfg, files, seen_dirs)
       nested = _collectTree(child, root, cfg, files, seen_dirs)
       files = nested[0]
       seen_dirs = nested[1]
-    else if fs.isFile(child) and strings.endsWith(strings.toLowerAscii(names[i]), ".ml") then
+    else if fs.isFile(child) and util.isMiniLangSource(names[i]) then
       files = util.addUnique(files, util.normalizePath(child))
     end if
   end for
@@ -138,7 +139,7 @@ end function
 
 /// Performs the '_resolveImport' step in MiniDoc's source-loading pipeline.
 /// @internal
-function _resolveImport(request, importer_path, cfg)
+function _resolveImport(request, importer_path, cfg, module_name = void)
   if util.isAbsolute(request) then
     direct = util.normalizePath(request)
     if fs.isFile(direct) then return [direct] end if
@@ -146,18 +147,24 @@ function _resolveImport(request, importer_path, cfg)
   end if
   roots = [util.directoryName(importer_path), util.directoryName(cfg.entry)] + cfg.include_dirs
   matches = []
+  candidates = [request]
+  // The compiler retains a .ml path in a dotted Import node. Only dotted
+  // imports search both dialects; explicitly quoted paths remain exact.
+  if typeof(module_name) == "string" and module_name != "" then candidates = candidates + [request + "2"] end if
   for i = 0 to len(roots) - 1
-    candidate = util.joinPath(roots[i], request)
-    if fs.isFile(candidate) then
-      key = util.pathKey(candidate)
-      duplicate = false
-      if len(matches) > 0 then
-        for j = 0 to len(matches) - 1
-          if util.pathKey(matches[j]) == key then duplicate = true break end if
-        end for
+    for each spelling in candidates
+      candidate = util.joinPath(roots[i], spelling)
+      if fs.isFile(candidate) then
+        key = util.pathKey(candidate)
+        duplicate = false
+        if len(matches) > 0 then
+          for j = 0 to len(matches) - 1
+            if util.pathKey(matches[j]) == key then duplicate = true break end if
+          end for
+        end if
+        if duplicate == false then matches = matches + [candidate] end if
       end if
-      if duplicate == false then matches = matches + [candidate] end if
-    end if
+    end for
   end for
   return matches
 end function
@@ -173,8 +180,13 @@ function _parseFile(project, path, reachable)
   if util.isProjectSource(path, project.config.entry, project.config.source_roots) and _hasLicenseHeader(source) == false then
     _diagnostic(project, "warning", "MD1201", path, source, 0, "source file has no recognized license header")
   end if
-  normalized = frontend.normalize_code_for_tokenizer(source)
-  processed = parser.preprocess_compile_directives(normalized, path)
+  modern_source = util.isModernSource(path)
+  normalized = source
+  if modern_source == false then normalized = frontend.normalize_code_for_tokenizer(source) end if
+  processed = void
+  if modern_source then processed = modern_parser.preprocess_compile_directives(normalized, path)
+  else processed = parser.preprocess_compile_directives(normalized, path)
+  end if
   if typeof(processed) == "struct" and typeof(try(processed.message)) == "string" then
     severity = "warning"
     if reachable then severity = "error" end if
@@ -184,7 +196,10 @@ function _parseFile(project, path, reachable)
 
   program = []
   if project.config.keep_going then
-    result = parser.parse_program_keepgoing(processed, path, 100)
+    result = void
+    if modern_source then result = modern_parser.parse_program_keepgoing(processed, path, 100)
+    else result = parser.parse_program_keepgoing(processed, path, 100)
+    end if
     program = result.program
     if typeof(result.errors) == "array" and len(result.errors) > 0 then
       for ei = 0 to len(result.errors) - 1
@@ -195,7 +210,10 @@ function _parseFile(project, path, reachable)
       end for
     end if
   else
-    result2 = parser.parse_program(processed, path)
+    result2 = void
+    if modern_source then result2 = modern_parser.parse_program(processed, path)
+    else result2 = parser.parse_program(processed, path)
+    end if
     if typeof(result2) == "struct" and typeof(try(result2.message)) == "string" then
       severity3 = "warning"
       if reachable then severity3 = "error" end if
@@ -205,11 +223,13 @@ function _parseFile(project, path, reachable)
     end if
   end if
 
-  docs = comments.scan(processed)
+  docs = comments.scan(processed, modern_source)
   file_doc = comments.fileDocumentation(docs)
   relative = util.relativePath(project.root_dir, path)
   id = _fileId(project.root_dir, path)
-  return model.FileDoc(id, path, relative, _programPackage(program), file_doc.summary, file_doc.details, [], [], reachable, source, processed, program, docs)
+  modern_tokens = void
+  if modern_source then modern_tokens = parser.tokenize_modern(processed) end if
+  return model.FileDoc(id, path, relative, _programPackage(program), file_doc.summary, file_doc.details, [], [], reachable, source, processed, program, docs, modern_tokens)
 end function
 
 /// Performs the '_isReachable' step in MiniDoc's source-loading pipeline.
@@ -235,7 +255,7 @@ function _loadImports(project, file, queue, reachable_paths)
     st = file.program[i]
     if tools.ast_kind(st) != "Import" then continue end if
     request = st.path
-    matches = _resolveImport(request, file.path, project.config)
+    matches = _resolveImport(request, file.path, project.config, st.module)
     target_path = ""
     target_id = ""
     if len(matches) == 0 then

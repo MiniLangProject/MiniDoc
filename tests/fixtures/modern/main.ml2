@@ -1,0 +1,123 @@
+// SPDX-License-Identifier: Apache-2.0
+//! Documents Modern syntax together with a Classic imported module.
+package sample.modern;
+import "legacy.ml" as legacy;
+import modern_helper as helper;
+
+/// Stores an escaped keyword binding.
+int @new = 3;
+/// Checks one write without a persistent binding contract.
+checked<int> checkedValue = 2;
+/// Holds text with fake syntax inside a multiline literal.
+const BANNER = "braces { } and quotes \"
+/// this is not documentation
+end function";
+
+/// Reads an integer value.
+interface Readable
+{
+    /// Returns the current integer.
+    /// @returns The stored value.
+    int read();
+}
+
+/// Defines the abstract inherited state.
+abstract class Base implements Readable
+{
+    /// Stores descriptive text before another field name occurs.
+    protected string caption = "later } /* fake */";
+    /** Counts the stored items. */ int later = 7;
+    /// Requires a value provider.
+    /// @returns The stored value.
+    public abstract int read();
+}
+
+/// Supplies an inherited readable value.
+final class Item extends Base
+{
+    /// Initializes a display caption.
+    /// @param value Display caption.
+    dynamic init(string value) { this.caption = value; }
+    /// Reads the inherited integer.
+    /// @returns The stored integer.
+    public override int read() { return this.later; }
+    /// Runs a metadata-only callback.
+    /// @testmethod Modern callback
+    /// @category modern
+    static void smoke() { }
+}
+
+/// Stores a fixed binary record.
+binary struct Record
+{
+    /// One status byte.
+    u8 status;
+    /// The signed record identifier.
+    i32 identifier;
+}
+
+/// Represents an arithmetic counter.
+struct Counter
+{
+    /// The counter's numeric content.
+    int value;
+    /// Combines two counters.
+    /// @param left First operand.
+    /// @param right Second operand.
+    /// @returns Their combined count.
+    inline Counter operator +(Counter left, Counter right) { return new Counter(left.value + right.value); }
+    /// Negates the counter's test flag.
+    /// @param value Operand to inspect.
+    /// @returns Whether its numeric content is zero.
+    bool operator !(Counter value) { return value.value == 0; }
+}
+
+/// Names the supported states.
+enum State
+{
+    /// The first state.
+    Ready = 1,
+    /** The next state. */ Done
+}
+
+/// Exposes an external integer addition operation.
+/// @param left First integer.
+/// @param right Second integer.
+/// @returns Their sum.
+extern i64 nativeAdd(i64 left, i64 right) from "example.dll";
+
+/// Groups related API declarations.
+namespace Helpers
+{
+    /// Calculates a counted total through both dialects.
+    /// @param limit Upper exclusive boundary.
+    /// @returns The accumulated value.
+    int counted(int limit = 4)
+    {
+        int result = 0;
+        for (int i = 0; i < limit; i++)
+        {
+            if (i == 2) { continue; }
+            result += legacy.identity(i);
+        }
+        return helper.twice(result);
+    }
+
+    /// Supplies a named constructor as a default value.
+    /// @param item Constructed counter.
+    /// @returns Its numeric value.
+    int defaultCounter(Counter item = new Counter(value: 2)) { return item.value; }
+
+    /// Preserves a null default and escaped parameter name.
+    /// @param new Optional text.
+    /// @returns The same text.
+    string? escaped(string? @new = null) { return @new; }
+
+}
+
+/// Produces values lazily through the new loop syntax.
+/// @returns The yielded integer values.
+lazy iterator int values()
+{
+    for (int i = 0; i < 3; ++i) { yield i; }
+}

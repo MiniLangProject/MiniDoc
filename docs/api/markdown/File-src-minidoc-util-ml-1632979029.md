@@ -32,7 +32,7 @@ Resolves the Git metadata directory for a repository or worktree.
 | `root` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L304)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L318)
 
 <a id="function-function-minidoc-util-optionaltext-function-optionaltext-path-src-minidoc-util-ml-1436453920"></a>
 ### _optionalText
@@ -48,7 +48,7 @@ Reads a text file when it exists and returns an empty string otherwise.
 | `path` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L295)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L309)
 
 <a id="function-function-minidoc-util-packedrevision-function-packedrevision-path-reference-src-minidoc-util-ml-855697853"></a>
 ### _packedRevision
@@ -65,7 +65,7 @@ Finds a revision in one packed-refs file.
 | `reference` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L316)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L330)
 
 <a id="function-function-minidoc-util-stringless-function-stringless-left-right-src-minidoc-util-ml-1708326844"></a>
 ### _stringLess
@@ -82,7 +82,7 @@ Performs the '_stringLess' step in MiniDoc's shared utility layer.
 | `right` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L530)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L544)
 
 <a id="function-function-minidoc-util-absolutepath-function-absolutepath-path-base-src-minidoc-util-ml-514406695"></a>
 ### absolutePath
@@ -116,7 +116,7 @@ Performs the 'addUnique' step in MiniDoc's shared utility layer.
 | `value` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L617)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L631)
 
 <a id="function-function-minidoc-util-alphabeticalless-function-alphabeticalless-left-right-src-minidoc-util-ml-727255026"></a>
 ### alphabeticalLess
@@ -133,7 +133,7 @@ Case-insensitive alphabetical comparison with the original spelling as a determi
 | `right` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L548)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L562)
 
 <a id="function-function-minidoc-util-containsstring-function-containsstring-values-value-src-minidoc-util-ml-566265228"></a>
 ### containsString
@@ -150,7 +150,7 @@ Performs the 'containsString' step in MiniDoc's shared utility layer.
 | `value` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L607)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L621)
 
 <a id="function-function-minidoc-util-currentdirectory-function-currentdirectory-src-minidoc-util-ml-113802665"></a>
 ### currentDirectory
@@ -228,7 +228,7 @@ Returns the exact Git commit recorded by HEAD without invoking Git.
 
 **Since:** `0.4.0`
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L332)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L346)
 
 <a id="function-function-minidoc-util-hashtext-function-hashtext-value-src-minidoc-util-ml-1635069358"></a>
 ### hashText
@@ -244,7 +244,7 @@ Performs the 'hashText' step in MiniDoc's shared utility layer.
 | `value` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L401)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L415)
 
 <a id="function-function-minidoc-util-htmlescape-function-htmlescape-value-src-minidoc-util-ml-244495214"></a>
 ### htmlEscape
@@ -260,7 +260,7 @@ Performs the 'htmlEscape' step in MiniDoc's shared utility layer.
 | `value` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L447)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L461)
 
 <a id="function-function-minidoc-util-isabsolute-function-isabsolute-path-src-minidoc-util-ml-1214071280"></a>
 ### isAbsolute
@@ -277,6 +277,38 @@ Performs the 'isAbsolute' step in MiniDoc's shared utility layer.
 
 
 [View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L44)
+
+<a id="function-function-minidoc-util-isminilangsource-function-isminilangsource-path-src-minidoc-util-ml-129736960"></a>
+### isMiniLangSource
+
+```ml
+function isMiniLangSource(path)
+```
+
+Reports whether a path names either supported MiniLang source dialect.
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `path` | `dynamic` | — | Candidate source path. |
+
+
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L303)
+
+<a id="function-function-minidoc-util-ismodernsource-function-ismodernsource-path-src-minidoc-util-ml-1693478224"></a>
+### isModernSource
+
+```ml
+function isModernSource(path)
+```
+
+Selects the Modern source dialect from a case-insensitive file extension.
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `path` | `dynamic` | — | Source file path. |
+
+
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L296)
 
 <a id="function-function-minidoc-util-isprojectsource-function-isprojectsource-path-entry-source-roots-src-minidoc-util-ml-1301122291"></a>
 ### isProjectSource
@@ -310,7 +342,7 @@ Performs the 'isSafeUrl' step in MiniDoc's shared utility layer.
 | `value` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L624)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L638)
 
 <a id="function-function-minidoc-util-iswhitespacechar-function-iswhitespacechar-ch-src-minidoc-util-ml-1629633848"></a>
 ### isWhitespaceChar
@@ -326,7 +358,7 @@ Performs the 'isWhitespaceChar' step in MiniDoc's shared utility layer.
 | `ch` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L362)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L376)
 
 <a id="function-function-minidoc-util-joinpath-function-joinpath-left-right-src-minidoc-util-ml-984722546"></a>
 ### joinPath
@@ -359,7 +391,7 @@ Performs the 'jsonEscape' step in MiniDoc's shared utility layer.
 | `value` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L501)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L515)
 
 <a id="function-function-minidoc-util-lineandcolumn-function-lineandcolumn-source-position-src-minidoc-util-ml-592355921"></a>
 ### lineAndColumn
@@ -376,7 +408,7 @@ Performs the 'lineAndColumn' step in MiniDoc's shared utility layer.
 | `position` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L381)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L395)
 
 <a id="function-function-minidoc-util-markdowntablecode-function-markdowntablecode-value-src-minidoc-util-ml-285341886"></a>
 ### markdownTableCode
@@ -392,7 +424,7 @@ Preserves literal source text inside a GitHub-compatible table code cell.
 | `value` | `dynamic` | — | Source signature or default expression to display. |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L471)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L485)
 
 <a id="function-function-minidoc-util-markdowntableescape-function-markdowntableescape-value-src-minidoc-util-ml-1230576038"></a>
 ### markdownTableEscape
@@ -408,7 +440,7 @@ Performs the 'markdownTableEscape' step in MiniDoc's shared utility layer.
 | `value` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L459)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L473)
 
 <a id="function-function-minidoc-util-normalizepath-function-normalizepath-path-src-minidoc-util-ml-912855504"></a>
 ### normalizePath
@@ -442,7 +474,7 @@ Performs the 'onlyWhitespace' step in MiniDoc's shared utility layer.
 | `end_pos` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L368)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L382)
 
 <a id="function-function-minidoc-util-pathkey-function-pathkey-path-src-minidoc-util-ml-1467472176"></a>
 ### pathKey
@@ -575,7 +607,7 @@ Performs the 'slug' step in MiniDoc's shared utility layer.
 | `value` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L415)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L429)
 
 <a id="function-function-minidoc-util-sortedstrings-function-sortedstrings-values-src-minidoc-util-ml-1938694817"></a>
 ### sortedStrings
@@ -591,7 +623,7 @@ Performs the 'sortedStrings' step in MiniDoc's shared utility layer.
 | `values` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L559)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L573)
 
 <a id="function-function-minidoc-util-sourceurl-function-sourceurl-repository-ref-name-relative-path-line-src-minidoc-util-ml-306910688"></a>
 ### sourceUrl
@@ -610,7 +642,7 @@ Performs the 'sourceUrl' step in MiniDoc's shared utility layer.
 | `line` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L513)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L527)
 
 <a id="function-function-minidoc-util-stableslug-function-stableslug-value-src-minidoc-util-ml-855303090"></a>
 ### stableSlug
@@ -626,7 +658,7 @@ Performs the 'stableSlug' step in MiniDoc's shared utility layer.
 | `value` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L441)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/util.ml#L455)
 
 <a id="function-function-minidoc-util-stem-function-stem-path-src-minidoc-util-ml-38274428"></a>
 ### stem

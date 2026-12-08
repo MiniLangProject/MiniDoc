@@ -5,7 +5,7 @@
 
 MiniDoc is a documentation generator for MiniLang projects, written entirely in MiniLang. It reads the same project structure and source syntax as the self-hosted MiniLang compiler and produces either an offline HTML documentation site, a linked Markdown documentation tree, or both.
 
-> Project status: working preview (`0.4.9`). The end-to-end generator, HTML and Markdown renderers, source metrics, dependency views, scalable graphs, configuration loader, and MiniLang test suite are implemented. See [Current limitations](#current-limitations) before treating the output as a complete semantic API reference.
+> Project status: working preview (`0.5.0`). MiniLang Classic (`.ml`) and Modern (`.ml2`) share the same documentation pipeline. The end-to-end generator, HTML and Markdown renderers, source metrics, dependency views, scalable graphs, configuration loader, and MiniLang test suite are implemented. See [Current limitations](#current-limitations) before treating the output as a complete semantic API reference.
 
 The repository dogfoods MiniDoc. Browse the committed [GitHub-friendly API documentation](docs/api/markdown/README.md), or download the repository and open [the offline HTML start page](docs/api/html/index.html). Both trees are regenerated from the documented MiniDoc source with [`minidoc.toml`](minidoc.toml).
 
@@ -13,10 +13,12 @@ The repository dogfoods MiniDoc. Browse the committed [GitHub-friendly API docum
 
 - Uses the self-hosted MiniLang compiler frontend instead of maintaining a second grammar.
 - Reads an entry file, a `minilang.toml` project, or a dedicated `minidoc.toml` file.
-- Follows imports and can also discover non-reachable `.ml` source files below configured roots.
+- Follows mixed Classic/Modern imports and discovers non-reachable `.ml` and `.ml2` source files below configured roots.
 - Understands compile-time definitions and the selected MiniLang target.
 - Documents packages, namespaces, functions, nested functions, parameters, structs, classes, fields, methods, user-defined operators and overloads, interfaces, enums, constants, globals, and extern functions.
 - Preserves signatures, parameter types, optional markers, defaults, variadic parameters, return types, and function modifiers.
+- Retains Modern type-first signatures, escaped identifiers, `new` constructors, named arguments, `null`, and source operators in both output formats.
+- Measures brace-based functions and all Modern loop forms, including `for (init; condition; update)`, without counting compiler-generated loop scaffolding.
 - Preserves fixed `var` binding contracts and escaped Unicode string defaults in both output formats.
 - Shows class and interface inheritance, implemented interfaces, member visibility, abstract/final declarations, and method overrides.
 - Recognizes the MiniLang 1.3.11 standard library's file, TLS, TCP, and UDP
@@ -43,7 +45,7 @@ GitHub releases provide separate archives for Windows x64 and Linux x64. Each ar
 
 ### Prerequisites
 
-MiniDoc 0.4.9 uses the **1.3.11** frontend and standard library from the
+MiniDoc 0.5.0 uses the **1.3.21** frontend and standard library from the
 [MiniLang compiler](https://github.com/MiniLangProject/MiniLangCompilerML).
 The default build scripts use the self-hosted compiler and expect sibling
 checkouts:
@@ -54,15 +56,17 @@ workspace/
 └── MiniLangCompilerML/
 ```
 
-On Windows, a compiler at another location can be selected with `-Compiler`. On Linux, set `MINILANG_COMPILER`; the compiler source checkout must still be available as an import root beside MiniDoc. Build the current compiler first or select its 1.3.11 release executable if the default `build` executable is older.
+On Windows, a compiler at another location can be selected with `-Compiler`. On Linux, set `MINILANG_COMPILER`; the compiler source checkout must still be available as an import root beside MiniDoc. Use the 1.3.21 compiler sources, which include both syntax frontends and the three-part Modern `for` loop.
 
-MiniDoc 0.4.9 was built and validated on Linux with both the Python reference
-compiler 1.3.10 and the official self-hosted compiler 1.3.11, using the pinned
-1.3.11 frontend/library sources. Both builds passed all 145 checks. The native
-build also regenerated MiniDoc's complete HTML and Markdown reference with
-strict checking and byte-identical output. The
-[verification report](docs/verification/GRAPH_INDEXING_2026-11-26.md) records the
-release hashes, source revisions, graph comparisons, and validation scope.
+The build scripts run the existing Classic regression suite and dedicated
+Modern syntax and metrics suites. The Modern fixtures cover mixed imports,
+original declaration spelling, documentation attachment, conditional compilation,
+Unicode/CRLF positions, source metrics, rendering, and deterministic regeneration.
+All **236 checks** passed for 0.5.0; the
+[Modern verification report](docs/verification/MODERN_SYNTAX_2026-12-08.md)
+records the build inputs, executable hashes, fixture coverage, and platform scope.
+The earlier [0.4.9 verification report](docs/verification/GRAPH_INDEXING_2026-11-26.md)
+remains available as the historical graph-compatibility baseline.
 
 ### Windows
 
@@ -108,6 +112,7 @@ For one entry file:
 
 ```powershell
 .\build\minidoc.exe .\src\main.ml
+.\build\minidoc.exe .\src\main.ml2
 ```
 
 For a MiniLang project manifest:
@@ -123,6 +128,60 @@ For a dedicated MiniDoc configuration:
 ```
 
 By default, MiniDoc writes HTML to `build/minidoc/html` and Markdown to `build/minidoc/markdown`. Relative paths in a project or MiniDoc configuration are resolved from the directory containing that file. Relative command-line output paths are resolved from the current working directory.
+
+## Classic and Modern source
+
+Each source file selects its grammar through its extension: `.ml` is MiniLang
+Classic and `.ml2` is MiniLang Modern. A project may contain both. MiniDoc uses
+the corresponding compiler parser for every file and analyzes the shared AST;
+the language semantics and documentation tags are the same in both variants.
+
+```ml2
+//! Arithmetic helpers written in MiniLang Modern.
+package example.arithmetic;
+import "legacy.ml" as legacy;
+
+/// Adds the first positive integers.
+/// @param count Number of integers to add.
+/// @returns Their sum.
+int sum(int count)
+{
+    int total = 0;
+    for (int i = 1; i <= count; i++)
+    {
+        total += i;
+    }
+    return total;
+}
+```
+
+Dotted imports such as `import example.helper as helper;` search both
+`example/helper.ml` and `example/helper.ml2`. If both exist, MiniDoc reports an
+ambiguous import (`MD1102`), including matches in different import roots. Use an
+explicit quoted path to select one. Classic files can import Modern modules and
+Modern files can import Classic modules. The existing reachability, orphan-file,
+dependency, and include-path settings apply to both.
+
+Modern API signatures retain their source spelling, including type-first
+declarations, `checked<T>`, `dynamic`, `null`, `@new` and other escaped identifiers,
+constructor calls, named arguments, and modifiers. HTML marks Modern signature
+blocks with `language-ml2`; Markdown uses `ml2` fences while Classic retains `ml`.
+Inline `/** Summary. */ int value;` documentation is accepted, and comment-like
+text inside multiline strings is ignored. Source links retain the original
+extension and physical line positions.
+
+The three-part `for`, inclusive range `for (i in first..=last)`, `foreach`,
+`while`, and `do ... while` forms use the compiler's existing semantics.
+Complexity metrics count the source loop and its written decisions, initializers,
+and updates. Synthetic variables and branches introduced by the compiler's
+three-part loop lowering do not inflate those metrics. Brace scopes, nested
+callables, string/comment braces, and inline-assembly defaults are accounted for
+when locating function bodies.
+
+See the [MiniDoc Modern guide](docs/ML2.md) for a complete documentation example,
+and the compiler's [Modern syntax specification](https://github.com/MiniLangProject/MiniLangCompilerML/blob/main/docs/ML2.md)
+for the complete language grammar and semantic rules. Runnable documentation
+fixtures are in [`tests/fixtures/modern`](tests/fixtures/modern).
 
 ## Documentation comments
 
@@ -293,7 +352,7 @@ Dependency output is independently controlled with `documentation.dependencies`:
 ## Command line
 
 ```text
-minidoc <entry.ml> [options]
+minidoc <entry.ml|entry.ml2> [options]
 minidoc --project <minilang.toml> [options]
 minidoc --config <minidoc.toml> [options]
 ```
@@ -442,12 +501,15 @@ MiniDoc/
 │       ├── loader.ml
 │       ├── metrics.ml
 │       ├── model.ml
+│       ├── modern_source.ml
 │       ├── ordering.ml
 │       ├── render_html.ml
 │       ├── render_markdown.ml
 │       └── util.ml
 ├── tests/
 │   ├── runtests.ml
+│   ├── modern_syntax.ml
+│   ├── modern_metrics.ml
 │   └── fixtures/project/
 ├── build.ps1
 ├── build.sh
@@ -472,6 +534,7 @@ The MiniLang test suite covers:
 - test-role metadata validation and HTML/Markdown test inventory rendering;
 - project-manifest and MiniDoc configuration merging;
 - source discovery, reachability, and compile-time definitions;
+- mixed Classic/Modern imports, dialect ambiguity, brace scopes, Modern declarations, source-spelled defaults, and Unicode/CRLF positions;
 - function, type, enum, field, and parameter extraction;
 - aliased call resolution and interface implementation edges;
 - HTML, repository Markdown, and GitHub Wiki rendering;
@@ -479,6 +542,7 @@ The MiniLang test suite covers:
 - configurable project introductions, home-page metrics, and contained navigation-card markup;
 - internal symbol filtering and safe HTML output;
 - LOC, cyclomatic complexity, cognitive complexity, Halstead, duplication, maintainability, and granular documentation coverage;
+- three-part Modern loops without synthetic complexity and precise Modern callable spans;
 - compact and full dependency modes, dependency summaries, and external API filtering;
 - contract, generic-summary, repeated-summary, and missing-license diagnostics;
 - case-insensitive alphabetical model, navigation, metrics, and manifest ordering;
@@ -499,8 +563,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development conventions and self-docu
 - Graph layout is deterministic and dependency-free, but intentionally simple. Symbol-level graphs for very large projects should be capped.
 - Directory-link and junction behavior depends on the filesystem implementation exposed by the MiniLang standard library; linked source trees should be excluded explicitly when necessary.
 - Duplicate detection currently finds exact token-normalized line windows; it does not identify renamed or structurally similar clones.
-- Metric thresholds and the six-line clone window are not configurable in `0.4.9`.
-- Incremental model caching, API compatibility reports, theme selection, and plugin APIs are not implemented in `0.4.9`.
+- Metric thresholds and the six-line clone window are not configurable in `0.5.0`.
+- Incremental model caching, API compatibility reports, theme selection, and plugin APIs are not implemented in `0.5.0`.
 
 ## Roadmap
 

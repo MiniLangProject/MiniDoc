@@ -56,6 +56,16 @@ imports
 
 [View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/model.ml#L137)
 
+<a id="field-field-minidoc-model-filedoc-modern-tokens-modern-tokens-src-minidoc-model-ml-1238198728"></a>
+### modern_tokens
+
+```ml
+modern_tokens
+```
+
+
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/model.ml#L144)
+
 <a id="field-field-minidoc-model-filedoc-package-name-package-name-src-minidoc-model-ml-1620364024"></a>
 ### package_name
 

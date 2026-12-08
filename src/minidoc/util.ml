@@ -290,6 +290,20 @@ function readText(path)
   return error(1, "cannot read file: " + path)
 end function
 
+/// Selects the Modern source dialect from a case-insensitive file extension.
+/// @param path Source file path.
+/// @internal
+function isModernSource(path)
+  return typeof(path) == "string" and strings.endsWith(strings.toLowerAscii(path), ".ml2")
+end function
+
+/// Reports whether a path names either supported MiniLang source dialect.
+/// @param path Candidate source path.
+/// @internal
+function isMiniLangSource(path)
+  return isModernSource(path) or (typeof(path) == "string" and strings.endsWith(strings.toLowerAscii(path), ".ml"))
+end function
+
 /// Reads a text file when it exists and returns an empty string otherwise.
 /// @internal
 function _optionalText(path)
@@ -388,7 +402,7 @@ function lineAndColumn(source, position)
       if source[i] == "\n" then
         line = line + 1
         column = 1
-      else
+      else if bytes(source[i])[0] < 128 or bytes(source[i])[0] >= 192 then
         column = column + 1
       end if
     end for

@@ -25,7 +25,7 @@ import std.time as time
 
 /// Semantic version embedded in generated output and CLI messages.
 /// @internal
-const VERSION = "0.4.9"
+const VERSION = "0.5.0"
 
 /// Prints the current MiniDoc version.
 /// @since 0.1.0
@@ -39,7 +39,7 @@ function printHelp()
   print "MiniDoc " + VERSION + " - documentation generator for MiniLang"
   print ""
   print "Usage:"
-  print "  minidoc <entry.ml> [options]"
+  print "  minidoc <entry.ml|entry.ml2> [options]"
   print "  minidoc --project <minilang.toml> [options]"
   print "  minidoc --config <minidoc.toml> [options]"
   print ""

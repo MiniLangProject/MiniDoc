@@ -61,6 +61,7 @@ struct SourceMetricsData
   comment_lines,
   blank_lines,
   halstead,
+  modern_tokens,
 end struct
 
 /// Performs the '_round2' step in MiniDoc's metrics pipeline.
@@ -76,6 +77,19 @@ function _tokenValue(tokens, index)
   value_id = parser._token_u32_read(tokens.value_ids, index)
   if value_id <= 0 then return parser._token_fixed_value(kind_id) end if
   return tools.arr_vec_get(tokens.texts, value_id - 1, "")
+end function
+
+/// Selects source-level tokens without reparsing or lowering declarations.
+/// @internal
+function _sourceTokens(source, modern)
+  if modern then return parser.tokenize_modern(source) end if
+  return parser.tokenize(source)
+end function
+
+/// Reports whether a file uses the Modern source spelling.
+/// @internal
+function _isModern(file)
+  return strings.endsWith(strings.toLowerAscii(file.path), ".ml2")
 end function
 
 /// Performs the '_newHalsteadAccumulator' step in MiniDoc's metrics pipeline.
@@ -108,9 +122,9 @@ end function
 
 /// Performs the '_accumulateHalstead' step in MiniDoc's metrics pipeline.
 /// @internal
-function _accumulateHalstead(accumulator, source)
-  tokens = parser.tokenize(source)
-  if typeof(tokens) != "struct" then return accumulator end if
+function _accumulateHalstead(accumulator, source, modern = false)
+  tokens = _sourceTokens(source, modern)
+  if typeof(tokens) != "struct" or typeof(try(tokens.count)) != "int" then return accumulator end if
   index = 0
   while index < tokens.count
     kind = parser._token_kind_name(tokens.kinds[index])
@@ -158,16 +172,58 @@ end function
 
 /// Performs the '_halstead' step in MiniDoc's metrics pipeline.
 /// @internal
-function _halstead(source)
-  return _finishHalstead(_accumulateHalstead(_newHalsteadAccumulator(), source))
+function _halstead(source, modern = false)
+  return _finishHalstead(_accumulateHalstead(_newHalsteadAccumulator(), source, modern))
+end function
+
+/// Places Modern tokens on their physical source lines. Modern has no NL tokens;
+/// comments and multiline string operands still occupy their original lines.
+/// @internal
+function _modernNormalizedLines(source, tokens)
+  result = tools.arr_vec_new(64)
+  current = tools.arr_vec_new(16)
+  cursor = 0
+  index = 0
+  while index < tokens.count
+    position = parser._token_pos_read(tokens.positions, index)
+    while cursor < position
+      if source[cursor] == "\n" then
+        result = tools.arr_vec_push(result, strings.join(tools.arr_vec_finish(current), " "))
+        current = tools.arr_vec_new(16)
+      end if
+      cursor = cursor + 1
+    end while
+    kind = parser._token_kind_name(tokens.kinds[index])
+    if kind == "STRING" then
+      value = _tokenValue(tokens, index)
+      pieces = strings.split(value, "\n")
+      for pi = 0 to len(pieces) - 1
+        piece = strings.replaceAll(pieces[pi], "\r", "")
+        // An empty physical line inside a string is code, not blank trivia.
+        if piece == "" then piece = "\"\"" end if
+        current = tools.arr_vec_push(current, piece)
+        if pi + 1 < len(pieces) then
+          result = tools.arr_vec_push(result, strings.join(tools.arr_vec_finish(current), " "))
+          current = tools.arr_vec_new(16)
+        end if
+      end for
+      cursor = position + len(value)
+    else if kind != "EOF" and kind != "NL" then
+      current = tools.arr_vec_push(current, _tokenValue(tokens, index))
+    end if
+    index = index + 1
+  end while
+  if strings.endsWith(source, "\n") == false then result = tools.arr_vec_push(result, strings.join(tools.arr_vec_finish(current), " ")) end if
+  return tools.arr_vec_finish(result)
 end function
 
 /// Performs the '_normalizedLines' step in MiniDoc's metrics pipeline.
 /// @internal
-function _normalizedLines(source)
+function _normalizedLines(source, modern = false, tokens = void)
   if typeof(source) != "string" or len(source) == 0 then return [] end if
-  tokens = parser.tokenize(source)
-  if typeof(tokens) != "struct" then return [] end if
+  if typeof(tokens) != "struct" then tokens = _sourceTokens(source, modern) end if
+  if typeof(tokens) != "struct" or typeof(try(tokens.count)) != "int" then return [] end if
+  if modern then return _modernNormalizedLines(source, tokens) end if
   result = tools.arr_vec_new(64)
   current = tools.arr_vec_new(16)
   index = 0
@@ -246,7 +302,13 @@ end function
 /// Performs the '_sourceData' step in MiniDoc's metrics pipeline.
 /// @internal
 function _sourceData(file)
-  normalized = _normalizedLines(file.processed_source)
+  modern = _isModern(file)
+  tokens = void
+  if modern then
+    tokens = try(file.modern_tokens)
+    if typeof(tokens) != "struct" or typeof(try(tokens.count)) != "int" then tokens = _sourceTokens(file.processed_source, true) end if
+  end if
+  normalized = _normalizedLines(file.processed_source, modern, tokens)
   comments = _commentFlags(file.processed_source)
   source_lines = 0
   comment_lines = 0
@@ -271,7 +333,8 @@ function _sourceData(file)
     source_lines,
     comment_lines,
     blank_lines,
-    _halstead(file.processed_source)
+    _halstead(file.processed_source, modern),
+    tokens
   )
 end function
 
@@ -366,6 +429,27 @@ function _touchNesting(accumulator, nesting)
   return accumulator
 end function
 
+/// Recovers one source for-loop from the Modern frontend's scoped lowering.
+/// The hidden flag cannot be written in source; ordinary user If/While trees
+/// therefore retain their independent decisions and nesting.
+/// @internal
+function _modernCForParts(statement)
+  if tools.ast_kind(statement) != "If" or len(statement.then_body) < 2 then return [] end if
+  count = len(statement.then_body)
+  first = statement.then_body[count - 2]
+  loop_node = statement.then_body[count - 1]
+  if tools.ast_kind(first) != "Assign" or strings.startsWith(first.name, "$ml2_for_first_") == false then return [] end if
+  if tools.ast_kind(loop_node) != "While" or len(loop_node.body) != 2 then return [] end if
+  updates = loop_node.body[0]
+  body = loop_node.body[1]
+  if tools.ast_kind(updates) != "If" or tools.ast_kind(body) != "If" then return [] end if
+  if tools.ast_kind(updates.cond) != "Var" or tools.ast_name(updates.cond) != first.name then return [] end if
+  if len(body.else_body) != 1 or tools.ast_kind(body.else_body[0]) != "Break" then return [] end if
+  initializers = array(count - 2)
+  if count > 2 then copyArray(initializers, 0, statement.then_body, 0, count - 2) end if
+  return [initializers, body.cond, updates.else_body, body.then_body]
+end function
+
 /// Performs the '_walkComplexity' step in MiniDoc's metrics pipeline.
 /// @internal
 function _walkComplexity(body, accumulator, nesting)
@@ -374,6 +458,19 @@ function _walkComplexity(body, accumulator, nesting)
     statement = body[i]
     kind = tools.ast_kind(statement)
     if kind == "FunctionDef" then continue end if
+    cfor = _modernCForParts(statement)
+    if len(cfor) == 4 then
+      accumulator.statement_count = accumulator.statement_count + 1
+      accumulator = _walkComplexity(cfor[0], accumulator, nesting)
+      loop_booleans = _booleanOperators(cfor[1])
+      loop_asm = _asmBranches(cfor[1])
+      accumulator.cyclomatic_complexity = accumulator.cyclomatic_complexity + 1 + loop_booleans + loop_asm
+      accumulator.cognitive_complexity = accumulator.cognitive_complexity + 1 + nesting + loop_booleans + loop_asm * (1 + nesting)
+      accumulator = _touchNesting(accumulator, nesting + 1)
+      accumulator = _walkComplexity(cfor[3], accumulator, nesting + 1)
+      accumulator = _walkComplexity(cfor[2], accumulator, nesting)
+      continue
+    end if
     accumulator.statement_count = accumulator.statement_count + 1
     asm_branches = 0
     if kind == "Print" or kind == "ExprStmt" or kind == "Return" or kind == "Yield" or
@@ -531,6 +628,53 @@ function _sourceSlice(source, start_line, end_line)
   return strings.join(tools.arr_vec_finish(result), "\n")
 end function
 
+/// Extracts exactly one Modern callable, including a same-line body, without
+/// treating braces in strings, comments or parameter-default ASM as its body.
+/// @internal
+function _modernFunctionSlice(source, start_pos, tokens)
+  if typeof(tokens) != "struct" or typeof(try(tokens.count)) != "int" then tokens = _sourceTokens(source, true) end if
+  if typeof(tokens) != "struct" or typeof(try(tokens.count)) != "int" then return "" end if
+  low = 0
+  high = tokens.count
+  while low < high
+    middle = (low + high) div 2
+    if parser._token_pos_read(tokens.positions, middle) < start_pos then low = middle + 1
+    else high = middle
+    end if
+  end while
+  index = low
+  parentheses = 0
+  brackets = 0
+  braces = 0
+  opened = false
+  while index < tokens.count
+    value = _tokenValue(tokens, index)
+    position = parser._token_pos_read(tokens.positions, index)
+    if tokens.kinds[index] != parser.TK_STRING then
+      if opened then
+        if value == "{" then braces = braces + 1
+        else if value == "}" then
+          braces = braces - 1
+          if braces == 0 then return strings.substr(source, start_pos, position + 1 - start_pos) end if
+        end if
+      else
+        if value == "(" then parentheses = parentheses + 1
+        else if value == ")" then parentheses = parentheses - 1
+        else if value == "[" then brackets = brackets + 1
+        else if value == "]" then brackets = brackets - 1
+        else if value == "{" and parentheses == 0 and brackets == 0 then
+          opened = true
+          braces = 1
+        else if value == ";" and parentheses == 0 and brackets == 0 then
+          return strings.substr(source, start_pos, position + 1 - start_pos)
+        end if
+      end if
+    end if
+    index = index + 1
+  end while
+  return strings.substr(source, start_pos, len(source) - start_pos)
+end function
+
 /// Performs the '_maintainability' step in MiniDoc's metrics pipeline.
 /// @internal
 function _maintainability(volume, cyclomatic, source_lines)
@@ -545,12 +689,17 @@ end function
 
 /// Performs the '_appendFunctionMetric' step in MiniDoc's metrics pipeline.
 /// @internal
-function _appendFunctionMetric(project, file, normalized_lines, node, output)
+function _appendFunctionMetric(project, file, normalized_lines, node, output, modern_tokens = void)
   doc_symbol = _findFunctionSymbol(project, file.id, node._pos)
   if typeof(doc_symbol) != "struct" or doc_symbol.kind == "interface_method" then return output end if
-  end_line = _functionEndLine(normalized_lines, doc_symbol.line)
-  slice = _sourceSlice(file.processed_source, doc_symbol.line, end_line)
-  function_lines = _normalizedLines(slice)
+  modern = _isModern(file)
+  slice = ""
+  if modern then slice = _modernFunctionSlice(file.processed_source, node._pos, modern_tokens)
+  else
+    end_line = _functionEndLine(normalized_lines, doc_symbol.line)
+    slice = _sourceSlice(file.processed_source, doc_symbol.line, end_line)
+  end if
+  function_lines = _normalizedLines(slice, modern)
   lines_of_code = 0
   if len(function_lines) > 0 then
     for i = 0 to len(function_lines) - 1
@@ -558,7 +707,7 @@ function _appendFunctionMetric(project, file, normalized_lines, node, output)
     end for
   end if
   complexity = _complexity(node.body)
-  halstead = _halstead(slice)
+  halstead = _halstead(slice, modern)
   metric = model.FunctionMetrics(
     doc_symbol.id,
     doc_symbol.qualified_name,
@@ -579,31 +728,31 @@ end function
 
 /// Performs the '_walkNestedFunctions' step in MiniDoc's metrics pipeline.
 /// @internal
-function _walkNestedFunctions(project, file, normalized_lines, body, output)
+function _walkNestedFunctions(project, file, normalized_lines, body, output, modern_tokens = void)
   if typeof(body) != "array" or len(body) == 0 then return output end if
   for i = 0 to len(body) - 1
     statement = body[i]
     kind = tools.ast_kind(statement)
     if kind == "FunctionDef" then
-      output = _appendFunctionMetric(project, file, normalized_lines, statement, output)
-      output = _walkNestedFunctions(project, file, normalized_lines, statement.body, output)
+      output = _appendFunctionMetric(project, file, normalized_lines, statement, output, modern_tokens)
+      output = _walkNestedFunctions(project, file, normalized_lines, statement.body, output, modern_tokens)
     else if kind == "If" then
-      output = _walkNestedFunctions(project, file, normalized_lines, statement.then_body, output)
+      output = _walkNestedFunctions(project, file, normalized_lines, statement.then_body, output, modern_tokens)
       if len(statement.elifs) > 0 then
         for ei = 0 to len(statement.elifs) - 1
-          output = _walkNestedFunctions(project, file, normalized_lines, statement.elifs[ei][1], output)
+          output = _walkNestedFunctions(project, file, normalized_lines, statement.elifs[ei][1], output, modern_tokens)
         end for
       end if
-      output = _walkNestedFunctions(project, file, normalized_lines, statement.else_body, output)
+      output = _walkNestedFunctions(project, file, normalized_lines, statement.else_body, output, modern_tokens)
     else if kind == "While" or kind == "For" or kind == "ForEach" or kind == "DoWhile" or kind == "SynchronizedBlock" then
-      output = _walkNestedFunctions(project, file, normalized_lines, statement.body, output)
+      output = _walkNestedFunctions(project, file, normalized_lines, statement.body, output, modern_tokens)
     else if kind == "Switch" then
       if len(statement.cases) > 0 then
         for ci = 0 to len(statement.cases) - 1
-          output = _walkNestedFunctions(project, file, normalized_lines, statement.cases[ci].body, output)
+          output = _walkNestedFunctions(project, file, normalized_lines, statement.cases[ci].body, output, modern_tokens)
         end for
       end if
-      output = _walkNestedFunctions(project, file, normalized_lines, statement.default_body, output)
+      output = _walkNestedFunctions(project, file, normalized_lines, statement.default_body, output, modern_tokens)
     end if
   end for
   return output
@@ -611,24 +760,24 @@ end function
 
 /// Performs the '_appendFunctionAndNested' step in MiniDoc's metrics pipeline.
 /// @internal
-function _appendFunctionAndNested(project, file, normalized_lines, node, output)
-  output = _appendFunctionMetric(project, file, normalized_lines, node, output)
-  return _walkNestedFunctions(project, file, normalized_lines, node.body, output)
+function _appendFunctionAndNested(project, file, normalized_lines, node, output, modern_tokens = void)
+  output = _appendFunctionMetric(project, file, normalized_lines, node, output, modern_tokens)
+  return _walkNestedFunctions(project, file, normalized_lines, node.body, output, modern_tokens)
 end function
 
 /// Performs the '_collectFunctions' step in MiniDoc's metrics pipeline.
 /// @internal
-function _collectFunctions(project, file, normalized_lines, body, output)
+function _collectFunctions(project, file, normalized_lines, body, output, modern_tokens = void)
   if typeof(body) != "array" or len(body) == 0 then return output end if
   for i = 0 to len(body) - 1
     node = body[i]
     kind = tools.ast_kind(node)
-    if kind == "FunctionDef" then output = _appendFunctionAndNested(project, file, normalized_lines, node, output)
-    else if kind == "NamespaceDef" then output = _collectFunctions(project, file, normalized_lines, node.body, output)
+    if kind == "FunctionDef" then output = _appendFunctionAndNested(project, file, normalized_lines, node, output, modern_tokens)
+    else if kind == "NamespaceDef" then output = _collectFunctions(project, file, normalized_lines, node.body, output, modern_tokens)
     else if kind == "StructDef" or kind == "InterfaceDef" then
       if len(node.methods) > 0 then
         for mi = 0 to len(node.methods) - 1
-          output = _appendFunctionAndNested(project, file, normalized_lines, node.methods[mi], output)
+          output = _appendFunctionAndNested(project, file, normalized_lines, node.methods[mi], output, modern_tokens)
         end for
       end if
     end if
@@ -805,7 +954,7 @@ function calculate(project)
       if _isMeasuredFile(project, project.files[i]) == false then continue end if
       source_data = _sourceData(project.files[i])
       sources_vector = tools.arr_vec_push(sources_vector, source_data)
-      project_halstead = _accumulateHalstead(project_halstead, project.files[i].processed_source)
+      project_halstead = _accumulateHalstead(project_halstead, project.files[i].processed_source, _isModern(project.files[i]))
     end for
   end if
   sources = tools.arr_vec_finish(sources_vector)
@@ -827,7 +976,7 @@ function calculate(project)
     for i = 0 to len(project.files) - 1
       source_data2 = _sourceDataById(sources, project.files[i].id)
       if typeof(source_data2) == "struct" then
-        function_vector = _collectFunctions(project, project.files[i], source_data2.normalized_lines, project.files[i].program, function_vector)
+        function_vector = _collectFunctions(project, project.files[i], source_data2.normalized_lines, project.files[i].program, function_vector, source_data2.modern_tokens)
       end if
     end for
   end if

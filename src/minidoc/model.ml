@@ -141,6 +141,7 @@ struct FileDoc
   processed_source,
   program,
   docs,
+  modern_tokens,
 end struct
 
 /// Graph relation. Certainty is exact, inferred, dynamic, or unresolved.
