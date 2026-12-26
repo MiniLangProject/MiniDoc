@@ -595,9 +595,22 @@ end function
 /// Performs the '_addFunction' step in MiniDoc's symbol-analysis pipeline.
 /// @internal
 function _addFunction(project, file, node, kind, prefix, namespace_name, container_id)
-  doc = comments.documentationBefore(file.docs, file.processed_source, node._pos)
-  parameters = _functionParameters(node, doc, util.isModernSource(file.path))
-  if util.isModernSource(file.path) then
+  doc_position = node._pos
+  modern_file = util.isModernSource(file.path)
+  // Classic method offsets start after an explicit visibility modifier.
+  if not modern_file and (kind == "method" or kind == "static_method") and doc_position > 0 then
+    line_start = doc_position
+    while line_start > 0 and file.processed_source[line_start - 1] != "\n"
+      line_start = line_start - 1
+    end while
+    visibility = strings.trim(strings.substr(file.processed_source, line_start, doc_position - line_start))
+    if visibility == "public" or visibility == "protected" or visibility == "private" then
+      doc_position = line_start
+    end if
+  end if
+  doc = comments.documentationBefore(file.docs, file.processed_source, doc_position)
+  parameters = _functionParameters(node, doc, modern_file)
+  if modern_file then
     for each default_item in modern_text.parameterDefaults(file, node._pos)
       for each parameter in parameters
         if parameter.name == default_item[0] then parameter.default_value = default_item[1] break end if
@@ -616,7 +629,7 @@ function _addFunction(project, file, node, kind, prefix, namespace_name, contain
     signature = _operatorSignature(node, parameters, operator_symbol)
     qualified_name = _operatorQualifiedName(prefix, operator_symbol, parameters)
   end if
-  if util.isModernSource(file.path) then signature = modern_text.header(file, node._pos) end if
+  if modern_file then signature = modern_text.header(file, node._pos) end if
   modifiers = []
   // Operators are semantically static, but `static` is not part of their
   // source syntax and must not leak from the lowered FunctionDef node.

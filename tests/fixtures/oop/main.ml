@@ -38,12 +38,24 @@ abstract class Base implements Described
     return this.value
   end function
 
+  /// Add a prefix to the backing value.
+  /// @param prefix Text prepended to the value.
+  protected function prefixed(prefix as string)
+    return prefix + this.value
+  end function
+
   /// Must be implemented by children.
   abstract function description() returns string
 end class
 
 /// A concrete description.
 final class Item extends Base
+  /// Read the backing value while the object is locked.
+  /// @internal
+  private function synchronized readValue()
+    return this.value
+  end function
+
   /// Returns a description.
   override function description() returns string
     return this.value + "!"
