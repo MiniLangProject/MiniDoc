@@ -12,6 +12,7 @@ http://www.apache.org/licenses/LICENSE-2.0
 
 package minidoc.graph
 
+import std.math as math
 import std.string as strings
 import std.string_builder as builders
 import mlc.tools as tools
@@ -164,6 +165,12 @@ function _sortNodes(nodes)
   return result
 end function
 
+/// Keep fractional coordinates stable across compiler runtime versions.
+/// @internal
+function _svgCoordinate(value)
+  return math.round(value * 1000000.0) / 1000000.0
+end function
+
 /// Renders one relation category as a self-contained SVG document.
 /// @param project Analyzed project containing symbols and relations.
 /// @param relation_kind Relation category to include.
@@ -248,11 +255,11 @@ function renderSvg(project, relation_kind, title)
   writer.appendString("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"")
   writer.append(width)
   writer.appendString("\" height=\"")
-  writer.append(height)
+  writer.append(_svgCoordinate(height))
   writer.appendString("\" viewBox=\"0 0 ")
   writer.append(width)
   writer.appendString(" ")
-  writer.append(height)
+  writer.append(_svgCoordinate(height))
   writer.appendString("\" role=\"img\" aria-labelledby=\"title desc\">\n")
   writer.appendString("<title id=\"title\">")
   writer.appendString(util.htmlEscape(title))
@@ -280,19 +287,19 @@ function renderSvg(project, relation_kind, title)
       writer.appendString("<path d=\"M ")
       writer.append(fx)
       writer.appendString(" ")
-      writer.append(fy)
+      writer.append(_svgCoordinate(fy))
       writer.appendString(" C ")
       writer.append(fx)
       writer.appendString(" ")
-      writer.append((fy + ty) / 2)
+      writer.append(_svgCoordinate((fy + ty) / 2))
       writer.appendString(", ")
       writer.append(tx)
       writer.appendString(" ")
-      writer.append((fy + ty) / 2)
+      writer.append(_svgCoordinate((fy + ty) / 2))
       writer.appendString(", ")
       writer.append(tx)
       writer.appendString(" ")
-      writer.append(ty)
+      writer.append(_svgCoordinate(ty))
       writer.appendString("\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"")
       writer.appendString(dash)
       writer.appendString(" marker-end=\"url(#arrow)\"/>\n")
@@ -312,7 +319,7 @@ function renderSvg(project, relation_kind, title)
       writer.appendString("<g><rect x=\"")
       writer.append(x)
       writer.appendString("\" y=\"")
-      writer.append(y)
+      writer.append(_svgCoordinate(y))
       writer.appendString("\" width=\"")
       writer.append(node_width)
       writer.appendString("\" height=\"60\" rx=\"8\" fill=\"")
@@ -322,7 +329,7 @@ function renderSvg(project, relation_kind, title)
       writer.appendString("\" stroke-width=\"1.5\"/><text x=\"")
       writer.append(x + 12)
       writer.appendString("\" y=\"")
-      writer.append(y + 35)
+      writer.append(_svgCoordinate(y + 35))
       writer.appendString("\" font-family=\"ui-monospace,monospace\" font-size=\"12\" fill=\"#0f172a\">")
       writer.appendString(util.htmlEscape(_shortLabel(node.label)))
       writer.appendString("</text></g>\n")

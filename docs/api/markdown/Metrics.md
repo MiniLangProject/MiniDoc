@@ -8,19 +8,19 @@ Static metrics are calculated from target-specific preprocessed MiniLang files i
 
 | Metric | Value |
 | --- | ---: |
-| Blank lines | 429 |
+| Blank lines | 430 |
 | Clone groups | 111 |
-| Cognitive complexity | 3587 (maximum per function: 108) |
-| Comment lines | 914 |
-| Cyclomatic complexity | 2401 (average: 8, maximum: 54) |
+| Cognitive complexity | 3608 (maximum per function: 108) |
+| Comment lines | 921 |
+| Cyclomatic complexity | 2415 (average: 8.02, maximum: 54) |
 | Documentation coverage | 100% (71 of 71 documentation items) |
-| Duplicated lines | 558 (9.29%) |
+| Duplicated lines | 558 (9.24%) |
 | Files | 14 |
-| Functions | 300 |
-| Maintainability index | 2.26 / 100 |
-| Physical lines | 7351 |
-| Source lines | 6008 |
-| Statements | 5009 |
+| Functions | 301 |
+| Maintainability index | 2.24 / 100 |
+| Physical lines | 7389 |
+| Source lines | 6038 |
+| Statements | 5029 |
 
 ## Documentation coverage
 
@@ -40,18 +40,18 @@ Coverage is split by documentation contract so strong API summaries cannot hide 
 
 | Distinct operators | Distinct operands | Total operators | Total operands | Vocabulary | Length | Volume | Difficulty | Effort | Estimated defects |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 44 | 2250 | 30577 | 22912 | 2294 | 53489 | 597132.46 | 224.03 | 133774655.59 | 199.04 |
+| 44 | 2263 | 30714 | 23018 | 2307 | 53732 | 600283.28 | 223.77 | 134326580.71 | 200.09 |
 
 ## Files
 
 | File | SLOC | Functions | Cyclomatic total / avg / max | Cognitive total / max | Duplication | Halstead volume | MI |
 | --- | ---: | ---: | --- | --- | --- | ---: | ---: |
 | [`src/main.ml`](File-src-main-ml-186468670.md) | 4 | 1 | 1 / 1 / 1 | 0 / 0 | 0 (0%) | 74.01 | 73.64 |
-| [`src/minidoc/analyzer.ml`](File-src-minidoc-analyzer-ml-492085543.md) | 982 | 43 | 454 / 10.56 / 53 | 707 / 98 | 13 (1.32%) | 96396.26 | 0 |
+| [`src/minidoc/analyzer.ml`](File-src-minidoc-analyzer-ml-492085543.md) | 1008 | 43 | 467 / 10.86 / 53 | 728 / 98 | 13 (1.29%) | 98495.21 | 0 |
 | [`src/minidoc/app.ml`](File-src-minidoc-app-ml-1489174864.md) | 160 | 10 | 53 / 5.3 / 13 | 49 / 12 | 0 (0%) | 7953.14 | 17.48 |
 | [`src/minidoc/config.ml`](File-src-minidoc-config-ml-2001755147.md) | 374 | 18 | 216 / 12 / 54 | 357 / 108 | 0 (0%) | 30321.89 | 0 |
 | [`src/minidoc/doc_comments.ml`](File-src-minidoc-doc-comments-ml-1995285450.md) | 358 | 12 | 130 / 10.83 / 41 | 212 / 93 | 12 (3.35%) | 20775.21 | 0 |
-| [`src/minidoc/graph.ml`](File-src-minidoc-graph-ml-29661697.md) | 270 | 11 | 79 / 7.18 / 37 | 116 / 73 | 8 (2.96%) | 17755.45 | 6.58 |
+| [`src/minidoc/graph.ml`](File-src-minidoc-graph-ml-29661697.md) | 274 | 12 | 80 / 6.67 / 37 | 116 / 73 | 8 (2.92%) | 18189.63 | 6.24 |
 | [`src/minidoc/loader.ml`](File-src-minidoc-loader-ml-952553188.md) | 275 | 14 | 112 / 8 / 20 | 167 / 32 | 0 (0%) | 20139.74 | 1.59 |
 | [`src/minidoc/metrics.ml`](File-src-minidoc-metrics-ml-1301618694.md) | 959 | 43 | 353 / 8.21 / 44 | 544 / 101 | 21 (2.19%) | 67774.68 | 0 |
 | [`src/minidoc/model.ml`](File-src-minidoc-model-ml-438170230.md) | 302 | 6 | 6 / 1 / 1 | 0 / 0 | 23 (7.62%) | 6375.83 | 18.45 |
@@ -66,13 +66,13 @@ Coverage is split by documentation contract so strong API summaries cannot hide 
 | Function | Location | LOC | Statements | Cyclomatic | Cognitive | Max nesting | Halstead volume | MI |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [`main`](File-src-main-ml-186468670.md#function-function-main-function-main-args-src-main-ml-776500952) | `src/main.ml:18` | 3 | 1 | 1 | 0 | 0 | 46.51 | 77.78 |
-| [`minidoc.analyzer._addEnum`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-addenum-function-addenum-project-file-node-prefix-namespace-name-src-minidoc-analyzer-ml-1898800049) | `src/minidoc/analyzer.ml:818` | 37 | 37 | 10 | 15 | 3 | 2979.28 | 40.12 |
-| [`minidoc.analyzer._addExternFunction`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-addexternfunction-function-addexternfunction-project-file-node-prefix-namespace-name-src-minidoc-analyzer-ml-1344035985) | `src/minidoc/analyzer.ml:670` | 23 | 23 | 8 | 10 | 3 | 1984.37 | 46.13 |
-| [`minidoc.analyzer._addFunction`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-addfunction-function-addfunction-project-file-node-kind-prefix-namespace-name-container-id-src-minidoc-analyzer-ml-1636501440) | `src/minidoc/analyzer.ml:597` | 38 | 40 | 16 | 21 | 4 | 2673.82 | 39.39 |
-| [`minidoc.analyzer._addInterface`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-addinterface-function-addinterface-project-file-node-prefix-namespace-name-src-minidoc-analyzer-ml-466710023) | `src/minidoc/analyzer.ml:785` | 30 | 25 | 12 | 20 | 4 | 2516.44 | 42.35 |
-| [`minidoc.analyzer._addStruct`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-addstruct-function-addstruct-project-file-node-prefix-namespace-name-src-minidoc-analyzer-ml-2123710885) | `src/minidoc/analyzer.ml:696` | 84 | 94 | 53 | 98 | 5 | 8274.74 | 23.46 |
+| [`minidoc.analyzer._addEnum`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-addenum-function-addenum-project-file-node-prefix-namespace-name-src-minidoc-analyzer-ml-1898800049) | `src/minidoc/analyzer.ml:849` | 37 | 37 | 10 | 15 | 3 | 2979.28 | 40.12 |
+| [`minidoc.analyzer._addExternFunction`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-addexternfunction-function-addexternfunction-project-file-node-prefix-namespace-name-src-minidoc-analyzer-ml-1344035985) | `src/minidoc/analyzer.ml:693` | 29 | 27 | 10 | 14 | 3 | 2172.78 | 43.39 |
+| [`minidoc.analyzer._addFunction`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-addfunction-function-addfunction-project-file-node-kind-prefix-namespace-name-container-id-src-minidoc-analyzer-ml-1636501440) | `src/minidoc/analyzer.ml:597` | 50 | 49 | 25 | 32 | 4 | 3377.44 | 34.87 |
+| [`minidoc.analyzer._addInterface`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-addinterface-function-addinterface-project-file-node-prefix-namespace-name-src-minidoc-analyzer-ml-466710023) | `src/minidoc/analyzer.ml:816` | 30 | 25 | 12 | 20 | 4 | 2516.44 | 42.35 |
+| [`minidoc.analyzer._addStruct`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-addstruct-function-addstruct-project-file-node-prefix-namespace-name-src-minidoc-analyzer-ml-2123710885) | `src/minidoc/analyzer.ml:727` | 84 | 94 | 53 | 98 | 5 | 8274.74 | 23.46 |
 | [`minidoc.analyzer._addSymbol`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-addsymbol-function-addsymbol-project-file-kind-name-qualified-name-container-id-namespace-name-position-signature-type-name-modifiers-parameters-return-type-doc-src-minidoc-analyzer-ml-624033249) | `src/minidoc/analyzer.ml:212` | 45 | 18 | 5 | 5 | 2 | 1793.9 | 40.48 |
-| [`minidoc.analyzer._aliasTargetPackage`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-aliastargetpackage-function-aliastargetpackage-project-file-id-alias-src-minidoc-analyzer-ml-1437372212) | `src/minidoc/analyzer.ml:956` | 13 | 12 | 7 | 9 | 3 | 563.52 | 55.5 |
+| [`minidoc.analyzer._aliasTargetPackage`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-aliastargetpackage-function-aliastargetpackage-project-file-id-alias-src-minidoc-analyzer-ml-1437372212) | `src/minidoc/analyzer.ml:987` | 13 | 12 | 7 | 9 | 3 | 563.52 | 55.5 |
 | [`minidoc.analyzer._calleeName`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-calleename-function-calleename-expr-src-minidoc-analyzer-ml-1597510084) | `src/minidoc/analyzer.ml:483` | 10 | 9 | 5 | 5 | 2 | 324.33 | 59.93 |
 | [`minidoc.analyzer._diagnostic`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-diagnostic-function-diagnostic-project-severity-code-file-position-message-src-minidoc-analyzer-ml-1923704018) | `src/minidoc/analyzer.ml:175` | 4 | 2 | 1 | 0 | 0 | 317.29 | 69.22 |
 | [`minidoc.analyzer._fileById`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-filebyid-function-filebyid-project-id-src-minidoc-analyzer-ml-1558966907) | `src/minidoc/analyzer.ml:182` | 7 | 6 | 4 | 4 | 2 | 279.68 | 63.9 |
@@ -83,31 +83,31 @@ Coverage is split by documentation contract so strong API summaries cannot hide 
 | [`minidoc.analyzer._isPositiveDecimal`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-ispositivedecimal-function-ispositivedecimal-value-src-minidoc-analyzer-ml-1471197426) | `src/minidoc/analyzer.ml:274` | 10 | 9 | 6 | 6 | 2 | 413.59 | 59.06 |
 | [`minidoc.analyzer._isTestRoleTag`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-istestroletag-function-istestroletag-name-src-minidoc-analyzer-ml-356267668) | `src/minidoc/analyzer.ml:268` | 3 | 1 | 1 | 0 | 0 | 102.8 | 75.37 |
 | [`minidoc.analyzer._modernIdentifier`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-modernidentifier-function-modernidentifier-name-src-minidoc-analyzer-ml-930761742) | `src/minidoc/analyzer.ml:47` | 4 | 3 | 2 | 1 | 1 | 167.37 | 71.03 |
-| [`minidoc.analyzer._nameIndex`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-nameindex-function-nameindex-symbols-src-minidoc-analyzer-ml-1183906814) | `src/minidoc/analyzer.ml:918` | 15 | 11 | 4 | 4 | 2 | 655.39 | 54.09 |
+| [`minidoc.analyzer._nameIndex`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-nameindex-function-nameindex-symbols-src-minidoc-analyzer-ml-1183906814) | `src/minidoc/analyzer.ml:949` | 15 | 11 | 4 | 4 | 2 | 655.39 | 54.09 |
 | [`minidoc.analyzer._operatorQualifiedName`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-operatorqualifiedname-function-operatorqualifiedname-prefix-operator-symbol-parameters-src-minidoc-analyzer-ml-236381626) | `src/minidoc/analyzer.ml:469` | 11 | 8 | 4 | 6 | 3 | 442.8 | 58.22 |
 | [`minidoc.analyzer._operatorSignature`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-operatorsignature-function-operatorsignature-node-parameters-operator-symbol-src-minidoc-analyzer-ml-673644030) | `src/minidoc/analyzer.ml:458` | 8 | 8 | 3 | 2 | 1 | 375 | 61.87 |
 | [`minidoc.analyzer._operatorSourceSymbol`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-operatorsourcesymbol-function-operatorsourcesymbol-name-src-minidoc-analyzer-ml-502499404) | `src/minidoc/analyzer.ml:427` | 28 | 5 | 3 | 3 | 2 | 1022.11 | 46.96 |
 | [`minidoc.analyzer._parameterSignaturePieces`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-parametersignaturepieces-function-parametersignaturepieces-parameters-src-minidoc-analyzer-ml-990591243) | `src/minidoc/analyzer.ml:391` | 13 | 14 | 6 | 8 | 2 | 529.1 | 55.82 |
 | [`minidoc.analyzer._qualified`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-qualified-function-qualified-prefix-name-src-minidoc-analyzer-ml-1309113056) | `src/minidoc/analyzer.ml:24` | 5 | 5 | 3 | 2 | 1 | 128.93 | 69.57 |
-| [`minidoc.analyzer._resolveCalls`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-resolvecalls-function-resolvecalls-project-name-index-src-minidoc-analyzer-ml-73769738) | `src/minidoc/analyzer.ml:972` | 33 | 32 | 15 | 25 | 3 | 2595.28 | 40.95 |
-| [`minidoc.analyzer._resolveTypeRelations`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-resolvetyperelations-function-resolvetyperelations-project-name-index-src-minidoc-analyzer-ml-1031848722) | `src/minidoc/analyzer.ml:1008` | 14 | 16 | 11 | 14 | 2 | 1116.45 | 52.18 |
-| [`minidoc.analyzer._resolveUnique`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-resolveunique-function-resolveunique-index-candidates-allowed-kinds-src-minidoc-analyzer-ml-528192827) | `src/minidoc/analyzer.ml:936` | 17 | 14 | 6 | 8 | 3 | 594.54 | 52.93 |
+| [`minidoc.analyzer._resolveCalls`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-resolvecalls-function-resolvecalls-project-name-index-src-minidoc-analyzer-ml-73769738) | `src/minidoc/analyzer.ml:1003` | 33 | 32 | 15 | 25 | 3 | 2595.28 | 40.95 |
+| [`minidoc.analyzer._resolveTypeRelations`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-resolvetyperelations-function-resolvetyperelations-project-name-index-src-minidoc-analyzer-ml-1031848722) | `src/minidoc/analyzer.ml:1039` | 14 | 16 | 11 | 14 | 2 | 1116.45 | 52.18 |
+| [`minidoc.analyzer._resolveUnique`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-resolveunique-function-resolveunique-index-candidates-allowed-kinds-src-minidoc-analyzer-ml-528192827) | `src/minidoc/analyzer.ml:967` | 17 | 14 | 6 | 8 | 3 | 594.54 | 52.93 |
 | [`minidoc.analyzer._scope`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-scope-function-scope-package-name-namespace-name-src-minidoc-analyzer-ml-1593120142) | `src/minidoc/analyzer.ml:32` | 3 | 1 | 1 | 0 | 0 | 53.15 | 77.38 |
-| [`minidoc.analyzer._summaryQualityEligible`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-summaryqualityeligible-function-summaryqualityeligible-project-doc-symbol-src-minidoc-analyzer-ml-1404154389) | `src/minidoc/analyzer.ml:1071` | 7 | 8 | 4 | 3 | 1 | 447.7 | 62.46 |
+| [`minidoc.analyzer._summaryQualityEligible`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-summaryqualityeligible-function-summaryqualityeligible-project-doc-symbol-src-minidoc-analyzer-ml-1404154389) | `src/minidoc/analyzer.ml:1102` | 7 | 8 | 4 | 3 | 1 | 447.7 | 62.46 |
 | [`minidoc.analyzer._symbolById`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-symbolbyid-function-symbolbyid-project-id-src-minidoc-analyzer-ml-201427511) | `src/minidoc/analyzer.ml:192` | 10 | 8 | 5 | 5 | 2 | 417.79 | 59.16 |
 | [`minidoc.analyzer._symbolId`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-symbolid-function-symbolid-kind-qualified-name-signature-file-path-src-minidoc-analyzer-ml-736578529) | `src/minidoc/analyzer.ml:205` | 4 | 2 | 1 | 0 | 0 | 165.67 | 71.19 |
 | [`minidoc.analyzer._typeName`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-typename-function-typename-value-optional-src-minidoc-analyzer-ml-231327762) | `src/minidoc/analyzer.ml:38` | 6 | 6 | 4 | 3 | 1 | 180.09 | 66.69 |
-| [`minidoc.analyzer._validateCoverage`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-validatecoverage-function-validatecoverage-project-src-minidoc-analyzer-ml-1362902924) | `src/minidoc/analyzer.ml:1025` | 12 | 10 | 8 | 10 | 3 | 944.41 | 54.55 |
+| [`minidoc.analyzer._validateCoverage`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-validatecoverage-function-validatecoverage-project-src-minidoc-analyzer-ml-1362902924) | `src/minidoc/analyzer.ml:1056` | 12 | 10 | 8 | 10 | 3 | 944.41 | 54.55 |
 | [`minidoc.analyzer._validateFunctionDoc`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-validatefunctiondoc-function-validatefunctiondoc-project-file-node-doc-parameters-return-type-internal-kind-src-minidoc-analyzer-ml-850600874) | `src/minidoc/analyzer.ml:324` | 40 | 34 | 21 | 49 | 6 | 2579.35 | 38.34 |
-| [`minidoc.analyzer._validateSummaryQuality`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-validatesummaryquality-function-validatesummaryquality-project-src-minidoc-analyzer-ml-1396789550) | `src/minidoc/analyzer.ml:1081` | 26 | 25 | 10 | 13 | 2 | 1765.23 | 45.05 |
-| [`minidoc.analyzer._validateTestFixtureUniqueness`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-validatetestfixtureuniqueness-function-validatetestfixtureuniqueness-project-src-minidoc-analyzer-ml-640306438) | `src/minidoc/analyzer.ml:1040` | 28 | 28 | 15 | 42 | 6 | 1447.13 | 44.28 |
+| [`minidoc.analyzer._validateSummaryQuality`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-validatesummaryquality-function-validatesummaryquality-project-src-minidoc-analyzer-ml-1396789550) | `src/minidoc/analyzer.ml:1112` | 26 | 25 | 10 | 13 | 2 | 1765.23 | 45.05 |
+| [`minidoc.analyzer._validateTestFixtureUniqueness`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-validatetestfixtureuniqueness-function-validatetestfixtureuniqueness-project-src-minidoc-analyzer-ml-640306438) | `src/minidoc/analyzer.ml:1071` | 28 | 28 | 15 | 42 | 6 | 1447.13 | 44.28 |
 | [`minidoc.analyzer._validateTestTags`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-validatetesttags-function-validatetesttags-project-file-node-doc-parameters-return-type-kind-src-minidoc-analyzer-ml-866121661) | `src/minidoc/analyzer.ml:287` | 33 | 29 | 29 | 38 | 3 | 2563.32 | 39.11 |
-| [`minidoc.analyzer._walkDeclarations`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-walkdeclarations-function-walkdeclarations-project-file-body-namespace-name-src-minidoc-analyzer-ml-1227878639) | `src/minidoc/analyzer.ml:858` | 57 | 51 | 25 | 55 | 4 | 4426.97 | 32.8 |
+| [`minidoc.analyzer._walkDeclarations`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-walkdeclarations-function-walkdeclarations-project-file-body-namespace-name-src-minidoc-analyzer-ml-1227878639) | `src/minidoc/analyzer.ml:889` | 57 | 51 | 25 | 55 | 4 | 4426.97 | 32.8 |
 | [`minidoc.analyzer._walkExpression`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-walkexpression-function-walkexpression-project-file-caller-expr-namespace-name-src-minidoc-analyzer-ml-2008412265) | `src/minidoc/analyzer.ml:496` | 35 | 25 | 19 | 25 | 3 | 2635.59 | 39.81 |
-| [`minidoc.analyzer._walkNested`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-walknested-function-walknested-project-file-body-parent-namespace-name-src-minidoc-analyzer-ml-888770987) | `src/minidoc/analyzer.ml:640` | 27 | 17 | 16 | 29 | 4 | 1586.55 | 44.21 |
+| [`minidoc.analyzer._walkNested`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-walknested-function-walknested-project-file-body-parent-namespace-name-scopes-src-minidoc-analyzer-ml-1365950264) | `src/minidoc/analyzer.ml:653` | 35 | 23 | 18 | 35 | 4 | 2159.53 | 40.55 |
 | [`minidoc.analyzer._walkStatementsForCalls`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-walkstatementsforcalls-function-walkstatementsforcalls-project-file-caller-body-namespace-name-src-minidoc-analyzer-ml-1230640592) | `src/minidoc/analyzer.ml:534` | 60 | 44 | 28 | 59 | 6 | 4092.39 | 32.15 |
 | [`minidoc.analyzer._warningScopeIncludes`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-warningscopeincludes-function-warningscopeincludes-scope-internal-src-minidoc-analyzer-ml-130785450) | `src/minidoc/analyzer.ml:260` | 5 | 5 | 3 | 2 | 1 | 124 | 69.69 |
-| [`minidoc.analyzer.analyze`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-analyze-function-analyze-project-src-minidoc-analyzer-ml-448369014) | `src/minidoc/analyzer.ml:1111` | 25 | 21 | 3 | 3 | 2 | 1143.38 | 47.69 |
+| [`minidoc.analyzer.analyze`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-analyze-function-analyze-project-src-minidoc-analyzer-ml-448369014) | `src/minidoc/analyzer.ml:1142` | 25 | 21 | 3 | 3 | 2 | 1143.38 | 47.69 |
 | [`minidoc.analyzer.expressionText`](File-src-minidoc-analyzer-ml-492085543.md#function-function-minidoc-analyzer-expressiontext-function-expressiontext-expr-modern-source-false-src-minidoc-analyzer-ml-1734077809) | `src/minidoc/analyzer.ml:56` | 79 | 77 | 39 | 60 | 5 | 4962.39 | 27.48 |
 | [`minidoc.app._countSeverity`](File-src-minidoc-app-ml-1489174864.md#function-function-minidoc-app-countseverity-function-countseverity-project-severity-src-minidoc-app-ml-309679191) | `src/minidoc/app.ml:137` | 8 | 7 | 4 | 4 | 2 | 291.43 | 62.51 |
 | [`minidoc.app._generationTimestamp`](File-src-minidoc-app-ml-1489174864.md#function-function-minidoc-app-generationtimestamp-function-generationtimestamp-cfg-src-minidoc-app-ml-2138938087) | `src/minidoc/app.ml:105` | 9 | 11 | 5 | 4 | 1 | 433.82 | 60.05 |
@@ -149,17 +149,18 @@ Coverage is split by documentation contract so strong API summaries cannot hide 
 | [`minidoc.doc_comments.hasTag`](File-src-minidoc-doc-comments-ml-1995285450.md#function-function-minidoc-doc-comments-hastag-function-hastag-doc-name-src-minidoc-doc-comments-ml-702183168) | `src/minidoc/doc_comments.ml:428` | 8 | 7 | 6 | 6 | 2 | 403.55 | 61.25 |
 | [`minidoc.doc_comments.scan`](File-src-minidoc-doc-comments-ml-1995285450.md#function-function-minidoc-doc-comments-scan-function-scan-source-modern-source-false-src-minidoc-doc-comments-ml-1714938557) | `src/minidoc/doc_comments.ml:138` | 108 | 89 | 23 | 40 | 3 | 4735.56 | 26.81 |
 | [`minidoc.doc_comments.tagText`](File-src-minidoc-doc-comments-ml-1995285450.md#function-function-minidoc-doc-comments-tagtext-function-tagtext-doc-name-key-src-minidoc-doc-comments-ml-458302547) | `src/minidoc/doc_comments.ml:414` | 9 | 8 | 8 | 8 | 2 | 511.82 | 59.14 |
-| [`minidoc.graph._addNode`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-addnode-function-addnode-nodes-id-label-kind-maximum-src-minidoc-graph-ml-1721902335) | `src/minidoc/graph.ml:127` | 7 | 7 | 4 | 3 | 1 | 441.62 | 62.51 |
-| [`minidoc.graph._edgeKey`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-edgekey-function-edgekey-from-id-to-id-src-minidoc-graph-ml-1923725630) | `src/minidoc/graph.ml:137` | 3 | 1 | 1 | 0 | 0 | 81.41 | 76.08 |
-| [`minidoc.graph._entityIndex`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-entityindex-function-entityindex-project-src-minidoc-graph-ml-231866900) | `src/minidoc/graph.ml:45` | 20 | 16 | 7 | 12 | 3 | 1264.9 | 48.96 |
-| [`minidoc.graph._entityOwned`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-entityowned-function-entityowned-index-id-src-minidoc-graph-ml-92963944) | `src/minidoc/graph.ml:90` | 6 | 6 | 3 | 2 | 1 | 297.21 | 65.31 |
-| [`minidoc.graph._entityPackage`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-entitypackage-function-entitypackage-index-id-src-minidoc-graph-ml-1204482208) | `src/minidoc/graph.ml:78` | 9 | 8 | 4 | 4 | 2 | 351.86 | 60.82 |
-| [`minidoc.graph._relationVisible`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-relationvisible-function-relationvisible-project-index-relation-src-minidoc-graph-ml-2127711910) | `src/minidoc/graph.ml:99` | 8 | 9 | 4 | 3 | 1 | 365.36 | 61.82 |
-| [`minidoc.graph._shortLabel`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-shortlabel-function-shortlabel-value-src-minidoc-graph-ml-523704082) | `src/minidoc/graph.ml:143` | 4 | 3 | 2 | 1 | 1 | 159.91 | 71.17 |
-| [`minidoc.graph._sortNodes`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-sortnodes-function-sortnodes-nodes-src-minidoc-graph-ml-1625324464) | `src/minidoc/graph.ml:150` | 16 | 12 | 4 | 4 | 2 | 515.24 | 54.21 |
-| [`minidoc.graph._symbolLabel`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-symbollabel-function-symbollabel-index-id-src-minidoc-graph-ml-1389535104) | `src/minidoc/graph.ml:68` | 7 | 7 | 3 | 2 | 1 | 311.14 | 63.71 |
-| [`minidoc.graph.hasRelations`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-hasrelations-function-hasrelations-project-relation-kind-src-minidoc-graph-ml-1807689357) | `src/minidoc/graph.ml:112` | 12 | 13 | 10 | 12 | 2 | 709.73 | 55.15 |
-| [`minidoc.graph.renderSvg`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-rendersvg-function-rendersvg-project-relation-kind-title-src-minidoc-graph-ml-1835978035) | `src/minidoc/graph.ml:172` | 159 | 159 | 37 | 73 | 4 | 9918.16 | 19.02 |
+| [`minidoc.graph._addNode`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-addnode-function-addnode-nodes-id-label-kind-maximum-src-minidoc-graph-ml-1721902335) | `src/minidoc/graph.ml:128` | 7 | 7 | 4 | 3 | 1 | 441.62 | 62.51 |
+| [`minidoc.graph._edgeKey`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-edgekey-function-edgekey-from-id-to-id-src-minidoc-graph-ml-1923725630) | `src/minidoc/graph.ml:138` | 3 | 1 | 1 | 0 | 0 | 81.41 | 76.08 |
+| [`minidoc.graph._entityIndex`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-entityindex-function-entityindex-project-src-minidoc-graph-ml-231866900) | `src/minidoc/graph.ml:46` | 20 | 16 | 7 | 12 | 3 | 1264.9 | 48.96 |
+| [`minidoc.graph._entityOwned`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-entityowned-function-entityowned-index-id-src-minidoc-graph-ml-92963944) | `src/minidoc/graph.ml:91` | 6 | 6 | 3 | 2 | 1 | 297.21 | 65.31 |
+| [`minidoc.graph._entityPackage`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-entitypackage-function-entitypackage-index-id-src-minidoc-graph-ml-1204482208) | `src/minidoc/graph.ml:79` | 9 | 8 | 4 | 4 | 2 | 351.86 | 60.82 |
+| [`minidoc.graph._relationVisible`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-relationvisible-function-relationvisible-project-index-relation-src-minidoc-graph-ml-2127711910) | `src/minidoc/graph.ml:100` | 8 | 9 | 4 | 3 | 1 | 365.36 | 61.82 |
+| [`minidoc.graph._shortLabel`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-shortlabel-function-shortlabel-value-src-minidoc-graph-ml-523704082) | `src/minidoc/graph.ml:144` | 4 | 3 | 2 | 1 | 1 | 159.91 | 71.17 |
+| [`minidoc.graph._sortNodes`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-sortnodes-function-sortnodes-nodes-src-minidoc-graph-ml-1625324464) | `src/minidoc/graph.ml:151` | 16 | 12 | 4 | 4 | 2 | 515.24 | 54.21 |
+| [`minidoc.graph._svgCoordinate`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-svgcoordinate-function-svgcoordinate-value-src-minidoc-graph-ml-457506572) | `src/minidoc/graph.ml:170` | 3 | 1 | 1 | 0 | 0 | 66.61 | 76.69 |
+| [`minidoc.graph._symbolLabel`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-symbollabel-function-symbollabel-index-id-src-minidoc-graph-ml-1389535104) | `src/minidoc/graph.ml:69` | 7 | 7 | 3 | 2 | 1 | 311.14 | 63.71 |
+| [`minidoc.graph.hasRelations`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-hasrelations-function-hasrelations-project-relation-kind-src-minidoc-graph-ml-1807689357) | `src/minidoc/graph.ml:113` | 12 | 13 | 10 | 12 | 2 | 709.73 | 55.15 |
+| [`minidoc.graph.renderSvg`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-rendersvg-function-rendersvg-project-relation-kind-title-src-minidoc-graph-ml-1835978035) | `src/minidoc/graph.ml:179` | 159 | 159 | 37 | 73 | 4 | 10110.89 | 18.96 |
 | [`minidoc.loader._collectTree`](File-src-minidoc-loader-ml-952553188.md#function-function-minidoc-loader-collecttree-function-collecttree-path-root-cfg-files-seen-dirs-src-minidoc-loader-ml-648419853) | `src/minidoc/loader.ml:71` | 22 | 22 | 10 | 12 | 2 | 1309.37 | 47.55 |
 | [`minidoc.loader._diagnostic`](File-src-minidoc-loader-ml-952553188.md#function-function-minidoc-loader-diagnostic-function-diagnostic-project-severity-code-path-source-position-message-src-minidoc-loader-ml-1275705122) | `src/minidoc/loader.ml:42` | 7 | 7 | 3 | 2 | 1 | 506.65 | 62.22 |
 | [`minidoc.loader._fileId`](File-src-minidoc-loader-ml-952553188.md#function-function-minidoc-loader-fileid-function-fileid-root-path-src-minidoc-loader-ml-1546862180) | `src/minidoc/loader.ml:125` | 4 | 2 | 1 | 0 | 0 | 114.45 | 72.32 |
@@ -445,7 +446,7 @@ Found 111 clone group(s). At most 111 groups are shown.
     index = index + 1
     end while
 
-- [`src/minidoc/graph.ml:158`](File-src-minidoc-graph-ml-29661697.md)
+- [`src/minidoc/graph.ml:159`](File-src-minidoc-graph-ml-29661697.md)
 - [`src/minidoc/render_html.ml:181`](File-src-minidoc-render-html-ml-1870373141.md)
 - [`src/minidoc/render_markdown.ml:219`](File-src-minidoc-render-markdown-ml-212465045.md)
 
@@ -461,7 +462,7 @@ Found 111 clone group(s). At most 111 groups are shown.
     end while
     return result
 
-- [`src/minidoc/graph.ml:159`](File-src-minidoc-graph-ml-29661697.md)
+- [`src/minidoc/graph.ml:160`](File-src-minidoc-graph-ml-29661697.md)
 - [`src/minidoc/render_html.ml:182`](File-src-minidoc-render-html-ml-1870373141.md)
 - [`src/minidoc/render_markdown.ml:220`](File-src-minidoc-render-markdown-ml-212465045.md)
 
@@ -477,7 +478,7 @@ Found 111 clone group(s). At most 111 groups are shown.
     return result
     end function
 
-- [`src/minidoc/graph.ml:160`](File-src-minidoc-graph-ml-29661697.md)
+- [`src/minidoc/graph.ml:161`](File-src-minidoc-graph-ml-29661697.md)
 - [`src/minidoc/render_html.ml:183`](File-src-minidoc-render-html-ml-1870373141.md)
 - [`src/minidoc/render_markdown.ml:221`](File-src-minidoc-render-markdown-ml-212465045.md)
 

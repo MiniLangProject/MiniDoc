@@ -16,6 +16,7 @@
 - [`minidoc.graph._relationVisible`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-relationvisible-function-relationvisible-project-index-relation-src-minidoc-graph-ml-2127711910) — function
 - [`minidoc.graph._shortLabel`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-shortlabel-function-shortlabel-value-src-minidoc-graph-ml-523704082) — function
 - [`minidoc.graph._sortNodes`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-sortnodes-function-sortnodes-nodes-src-minidoc-graph-ml-1625324464) — function
+- [`minidoc.graph._svgCoordinate`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-svgcoordinate-function-svgcoordinate-value-src-minidoc-graph-ml-457506572) — function
 - [`minidoc.graph._symbolLabel`](File-src-minidoc-graph-ml-29661697.md#function-function-minidoc-graph-symbollabel-function-symbollabel-index-id-src-minidoc-graph-ml-1389535104) — function
 - [`minidoc.graph.GraphIndex`](Type-minidoc-graph-graphindex-1739520952.md) — struct
 - [`minidoc.graph.GraphNode`](Type-minidoc-graph-graphnode-773174168.md) — struct

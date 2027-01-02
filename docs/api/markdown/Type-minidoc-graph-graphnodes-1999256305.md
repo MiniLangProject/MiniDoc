@@ -12,7 +12,7 @@ struct GraphNodes
 First-seen graph nodes and their membership index.
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L38)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L39)
 
 ## Members
 
@@ -24,7 +24,7 @@ ids
 ```
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L40)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L41)
 
 <a id="field-field-minidoc-graph-graphnodes-items-items-src-minidoc-graph-ml-260728843"></a>
 ### items
@@ -34,4 +34,4 @@ items
 ```
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L39)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L40)

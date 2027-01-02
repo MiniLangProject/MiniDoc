@@ -2,6 +2,17 @@
 
 All notable changes to MiniDoc are documented in this file.
 
+## 0.5.1 — 2027-01-02
+
+This maintenance release updates the embedded MiniLang frontend to 1.3.49 and fixes four issues found while documenting Classic and Modern projects.
+
+- Keep documentation attached to Classic methods with visibility modifiers.
+- Render unnamed native parameters with their original types and match documentation by position (arg1, arg2, ...).
+- Index same-named local callbacks in separate branches independently while retaining duplicate declaration diagnostics.
+- Stabilize fractional SVG coordinates across compiler versions.
+
+Older Classic projects using newly reserved identifiers such as binary or override may still require an older frontend. Check diagnostics before relying on coverage totals.
+
 ## 0.5.0 — 2026-12-08
 
 - Add MiniLang Modern (`.ml2`) alongside Classic (`.ml`) using the shared 1.3.21

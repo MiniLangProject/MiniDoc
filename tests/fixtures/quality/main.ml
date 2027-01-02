@@ -12,6 +12,11 @@ http://www.apache.org/licenses/LICENSE-2.0
 
 package sample.quality
 
+/// Exercise positional parameters on a native declaration.
+/// @param arg2 Destination size.
+/// @returns Native status code.
+extern function positional(ptr, u32) from "fixture.dll" returns int
+
 /// Provide widget behavior for the active subsystem.
 function generic(value as int) returns int
   return value
@@ -73,3 +78,16 @@ struct InvalidTestCases
   function instanceTest()
   end function
 end struct
+
+/// Exercises independent callbacks in sibling branches.
+function chooseBranch(flag)
+  if flag then
+    function pick(value)
+      return value
+    end function
+  else
+    function pick(value)
+      return 0
+    end function
+  end if
+end function

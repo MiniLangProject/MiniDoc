@@ -12,7 +12,7 @@ struct GraphIndex
 Transient entity indexes shared by every lookup within one graph operation.
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L30)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L31)
 
 ## Members
 
@@ -24,7 +24,7 @@ files
 ```
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L32)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L33)
 
 <a id="field-field-minidoc-graph-graphindex-owned-files-owned-files-src-minidoc-graph-ml-1513334860"></a>
 ### owned_files
@@ -34,7 +34,7 @@ owned_files
 ```
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L33)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L34)
 
 <a id="field-field-minidoc-graph-graphindex-symbols-symbols-src-minidoc-graph-ml-2099456264"></a>
 ### symbols
@@ -44,4 +44,4 @@ symbols
 ```
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L31)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L32)

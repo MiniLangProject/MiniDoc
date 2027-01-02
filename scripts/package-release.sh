@@ -41,8 +41,8 @@ for name, revision in (("MiniDoc", minidoc_commit), ("compiler", compiler_commit
     if re.fullmatch(r"[0-9a-f]{40}", revision) is None:
         fail(f"{name} revision must be the complete 40-character GitHub commit SHA")
 
-version = "0.5.0"
-compiler_version = "1.3.21"
+version = "0.5.1"
+compiler_version = "1.3.49"
 app_source = root / "src/minidoc/app.ml"
 if not app_source.is_file():
     fail(f"missing source version file: {app_source}")
@@ -61,7 +61,7 @@ documents = {
     "LICENSE": root / "LICENSE",
     "CHANGELOG.md": root / "CHANGELOG.md",
     "docs/ML2.md": root / "docs/ML2.md",
-    "docs/verification/MODERN_SYNTAX_2026-12-08.md": root / "docs/verification/MODERN_SYNTAX_2026-12-08.md",
+    "docs/releases/MiniDoc-0.5.1.md": root / "docs/releases/MiniDoc-0.5.1.md",
 }
 for path in [linux_path, windows_path, *documents.values()]:
     if not path.is_file():
@@ -100,8 +100,8 @@ Release binary SHA-256 checksums:
 {linux_hash}  minidoc (linux-x64)
 {windows_hash}  minidoc.exe (windows-x64)
 
-Validation details: see docs/verification/MODERN_SYNTAX_2026-12-08.md.
-Windows execution: not performed; the Windows binary was cross-compiled.
+Release notes: see docs/releases/MiniDoc-0.5.1.md.
+Validation: Classic, Modern syntax and Modern metrics suites on Windows x64 and Linux x64 (WSL Ubuntu).
 Archive timestamps and permissions are normalized for reproducible packaging.
 """.encode("utf-8")
 

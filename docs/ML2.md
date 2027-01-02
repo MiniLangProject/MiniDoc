@@ -1,12 +1,12 @@
 # MiniLang Modern support in MiniDoc
 
-MiniDoc **0.5.0** documents MiniLang Classic (`.ml`) and MiniLang Modern
+MiniDoc **0.5.1** documents MiniLang Classic (`.ml`) and MiniLang Modern
 (`.ml2`) in the same project. Modern uses C-/Java-style braces, type-first
 declarations, parentheses, and semicolons with the existing MiniLang semantics.
 MiniDoc selects the matching compiler frontend for each file and analyzes the
 shared AST.
 
-Building MiniDoc requires the **MiniLang 1.3.21 compiler and compiler sources**,
+Building MiniDoc requires the **MiniLang 1.3.49 compiler and compiler sources**,
 including the Modern frontend and three-part `for` implementation. The default
 build scripts expect a sibling `MiniLangCompilerML` checkout; see the
 [build instructions](../README.md#prerequisites). A prebuilt MiniDoc executable

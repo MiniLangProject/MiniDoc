@@ -5,7 +5,7 @@
 
 MiniDoc is a documentation generator for MiniLang projects, written entirely in MiniLang. It reads the same project structure and source syntax as the self-hosted MiniLang compiler and produces either an offline HTML documentation site, a linked Markdown documentation tree, or both.
 
-> Project status: working preview (`0.5.0`). MiniLang Classic (`.ml`) and Modern (`.ml2`) share the same documentation pipeline. The end-to-end generator, HTML and Markdown renderers, source metrics, dependency views, scalable graphs, configuration loader, and MiniLang test suite are implemented. See [Current limitations](#current-limitations) before treating the output as a complete semantic API reference.
+> Project status: working preview (`0.5.1`). MiniLang Classic (`.ml`) and Modern (`.ml2`) share the same documentation pipeline. The end-to-end generator, HTML and Markdown renderers, source metrics, dependency views, scalable graphs, configuration loader, and MiniLang test suite are implemented. See [Current limitations](#current-limitations) before treating the output as a complete semantic API reference.
 
 The repository dogfoods MiniDoc. Browse the committed [GitHub-friendly API documentation](docs/api/markdown/README.md), or download the repository and open [the offline HTML start page](docs/api/html/index.html). Both trees are regenerated from the documented MiniDoc source with [`minidoc.toml`](minidoc.toml).
 
@@ -45,7 +45,7 @@ GitHub releases provide separate archives for Windows x64 and Linux x64. Each ar
 
 ### Prerequisites
 
-MiniDoc 0.5.0 uses the **1.3.21** frontend and standard library from the
+MiniDoc 0.5.1 uses the **1.3.49** frontend and standard library from the
 [MiniLang compiler](https://github.com/MiniLangProject/MiniLangCompilerML).
 The default build scripts use the self-hosted compiler and expect sibling
 checkouts:
@@ -56,13 +56,13 @@ workspace/
 └── MiniLangCompilerML/
 ```
 
-On Windows, a compiler at another location can be selected with `-Compiler`. On Linux, set `MINILANG_COMPILER`; the compiler source checkout must still be available as an import root beside MiniDoc. Use the 1.3.21 compiler sources, which include both syntax frontends and the three-part Modern `for` loop.
+On Windows, a compiler at another location can be selected with `-Compiler`. On Linux, set `MINILANG_COMPILER`; the compiler source checkout must still be available as an import root beside MiniDoc. Use the 1.3.49 compiler sources, which include both syntax frontends and the three-part Modern `for` loop.
 
 The build scripts run the existing Classic regression suite and dedicated
 Modern syntax and metrics suites. The Modern fixtures cover mixed imports,
 original declaration spelling, documentation attachment, conditional compilation,
 Unicode/CRLF positions, source metrics, rendering, and deterministic regeneration.
-All **236 checks** passed for 0.5.0; the
+For the previous 0.5.0 release, the
 [Modern verification report](docs/verification/MODERN_SYNTAX_2026-12-08.md)
 records the build inputs, executable hashes, fixture coverage, and platform scope.
 The earlier [0.4.9 verification report](docs/verification/GRAPH_INDEXING_2026-11-26.md)
@@ -563,8 +563,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development conventions and self-docu
 - Graph layout is deterministic and dependency-free, but intentionally simple. Symbol-level graphs for very large projects should be capped.
 - Directory-link and junction behavior depends on the filesystem implementation exposed by the MiniLang standard library; linked source trees should be excluded explicitly when necessary.
 - Duplicate detection currently finds exact token-normalized line windows; it does not identify renamed or structurally similar clones.
-- Metric thresholds and the six-line clone window are not configurable in `0.5.0`.
-- Incremental model caching, API compatibility reports, theme selection, and plugin APIs are not implemented in `0.5.0`.
+- Metric thresholds and the six-line clone window are not configurable in `0.5.1`.
+- Incremental model caching, API compatibility reports, theme selection, and plugin APIs are not implemented in `0.5.1`.
 
 ## Roadmap
 

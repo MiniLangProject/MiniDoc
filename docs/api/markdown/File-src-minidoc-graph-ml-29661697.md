@@ -12,6 +12,7 @@ Reachable from entry: **yes**
 
 - `minidoc/util.ml` as `util` → [src/minidoc/util.ml](File-src-minidoc-util-ml-1632979029.md)
 - `mlc/tools.ml` as `tools` → `../MiniLangCompilerML/mlc/tools.ml` — external dependency
+- `std/math.ml` as `math` → `../MiniLangCompilerML/std/math.ml` — external dependency
 - `std/string.ml` as `strings` → `../MiniLangCompilerML/std/string.ml` — external dependency
 - `std/string_builder.ml` as `builders` → `../MiniLangCompilerML/std/string_builder.ml` — external dependency
 
@@ -35,7 +36,7 @@ Adds a first-seen node without changing its original label, kind, or cap order.
 | `maximum` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L127)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L128)
 
 <a id="function-function-minidoc-graph-edgekey-function-edgekey-from-id-to-id-src-minidoc-graph-ml-1923725630"></a>
 ### _edgeKey
@@ -52,7 +53,7 @@ Encodes a directed edge without delimiter collisions in arbitrary entity ids.
 | `to_id` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L137)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L138)
 
 <a id="function-function-minidoc-graph-entityindex-function-entityindex-project-src-minidoc-graph-ml-231866900"></a>
 ### _entityIndex
@@ -68,7 +69,7 @@ Indexes each entity once while retaining the original first-match semantics.
 | `project` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L45)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L46)
 
 <a id="function-function-minidoc-graph-entityowned-function-entityowned-index-id-src-minidoc-graph-ml-92963944"></a>
 ### _entityOwned
@@ -85,7 +86,7 @@ Returns whether a graph entity belongs to the documented project.
 | `id` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L90)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L91)
 
 <a id="function-function-minidoc-graph-entitypackage-function-entitypackage-index-id-src-minidoc-graph-ml-1204482208"></a>
 ### _entityPackage
@@ -102,7 +103,7 @@ Returns the package represented by a file or symbol identifier.
 | `id` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L78)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L79)
 
 <a id="function-function-minidoc-graph-relationvisible-function-relationvisible-project-index-relation-src-minidoc-graph-ml-2127711910"></a>
 ### _relationVisible
@@ -120,7 +121,7 @@ Returns whether a relation is visible at the configured dependency boundary.
 | `relation` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L99)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L100)
 
 <a id="function-function-minidoc-graph-shortlabel-function-shortlabel-value-src-minidoc-graph-ml-523704082"></a>
 ### _shortLabel
@@ -136,7 +137,7 @@ Performs the '_shortLabel' step in MiniDoc's graph renderer.
 | `value` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L143)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L144)
 
 <a id="function-function-minidoc-graph-sortnodes-function-sortnodes-nodes-src-minidoc-graph-ml-1625324464"></a>
 ### _sortNodes
@@ -152,7 +153,23 @@ Performs the '_sortNodes' step in MiniDoc's graph renderer.
 | `nodes` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L150)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L151)
+
+<a id="function-function-minidoc-graph-svgcoordinate-function-svgcoordinate-value-src-minidoc-graph-ml-457506572"></a>
+### _svgCoordinate
+
+```ml
+function _svgCoordinate(value)
+```
+
+Keep fractional coordinates stable across compiler runtime versions.
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `dynamic` | — |  |
+
+
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L170)
 
 <a id="function-function-minidoc-graph-symbollabel-function-symbollabel-index-id-src-minidoc-graph-ml-1389535104"></a>
 ### _symbolLabel
@@ -169,7 +186,7 @@ Returns a symbol label before considering a file label or the literal id.
 | `id` | `dynamic` | — |  |
 
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L68)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L69)
 
 - [minidoc.graph.GraphIndex](Type-minidoc-graph-graphindex-1739520952.md) — struct
 - [minidoc.graph.GraphNode](Type-minidoc-graph-graphnode-773174168.md) — struct
@@ -191,7 +208,7 @@ Reports whether a relation category has at least one visible edge.
 
 **Since:** `0.4.0`
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L112)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L113)
 
 <a id="function-function-minidoc-graph-rendersvg-function-rendersvg-project-relation-kind-title-src-minidoc-graph-ml-1835978035"></a>
 ### renderSvg
@@ -211,4 +228,4 @@ Renders one relation category as a self-contained SVG document.
 
 **Since:** `0.1.0`
 
-[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L172)
+[View source](https://github.com/MiniLangProject/MiniDoc/blob/main/src/minidoc/graph.ml#L179)

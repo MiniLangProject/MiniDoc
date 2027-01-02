@@ -644,36 +644,46 @@ function _addFunction(project, file, node, kind, prefix, namespace_name, contain
   fn_sym = _addSymbol(project, file, symbol_kind, symbol_name, qualified_name, container_id, namespace_name, node._pos, signature, "", modifiers, parameters, return_type, doc)
   _validateFunctionDoc(project, file, node, doc, parameters, return_type, fn_sym.internal, symbol_kind)
   _walkStatementsForCalls(project, file, fn_sym, node.body, namespace_name)
-  _walkNested(project, file, node.body, fn_sym, namespace_name)
+  _walkNested(project, file, node.body, fn_sym, namespace_name, [tools.fastmap_new(8)])
   return fn_sym
 end function
 
 /// Performs the '_walkNested' step in MiniDoc's symbol-analysis pipeline.
 /// @internal
-function _walkNested(project, file, body, parent, namespace_name)
+function _walkNested(project, file, body, parent, namespace_name, scopes)
   if typeof(body) != "array" or len(body) == 0 then return end if
   for i = 0 to len(body) - 1
     st = body[i]
     kind = tools.ast_kind(st)
     if kind == "FunctionDef" then
-      _addFunction(project, file, st, "nested_function", parent.qualified_name + ".local", namespace_name, parent.id)
+      // Sibling blocks can declare callbacks with the same name. Preserve
+      // the original link for the first block and detect repeats within it.
+      block_key = "" + body[0]._pos
+      first_block = tools.fastmap_get(scopes[0], st.name, "")
+      prefix = parent.qualified_name + ".local"
+      if first_block == "" then
+        scopes[0] = tools.fastmap_set(scopes[0], st.name, block_key)
+      else if first_block != block_key then
+        prefix = prefix + ".block" + block_key
+      end if
+      _addFunction(project, file, st, "nested_function", prefix, namespace_name, parent.id)
     else if kind == "If" then
-      _walkNested(project, file, st.then_body, parent, namespace_name)
+      _walkNested(project, file, st.then_body, parent, namespace_name, scopes)
       if len(st.elifs) > 0 then
         for ei = 0 to len(st.elifs) - 1
-          _walkNested(project, file, st.elifs[ei][1], parent, namespace_name)
+          _walkNested(project, file, st.elifs[ei][1], parent, namespace_name, scopes)
         end for
       end if
-      _walkNested(project, file, st.else_body, parent, namespace_name)
+      _walkNested(project, file, st.else_body, parent, namespace_name, scopes)
     else if kind == "While" or kind == "For" or kind == "ForEach" or kind == "DoWhile" or kind == "SynchronizedBlock" then
-      _walkNested(project, file, st.body, parent, namespace_name)
+      _walkNested(project, file, st.body, parent, namespace_name, scopes)
     else if kind == "Switch" then
       if len(st.cases) > 0 then
         for ci = 0 to len(st.cases) - 1
-          _walkNested(project, file, st.cases[ci].body, parent, namespace_name)
+          _walkNested(project, file, st.cases[ci].body, parent, namespace_name, scopes)
         end for
       end if
-      _walkNested(project, file, st.default_body, parent, namespace_name)
+      _walkNested(project, file, st.default_body, parent, namespace_name, scopes)
     end if
   end for
 end function
@@ -688,10 +698,18 @@ function _addExternFunction(project, file, node, prefix, namespace_name)
     for i = 0 to len(node.params) - 1
       param = node.params[i]
       type_name = "" + param.ty
-      part = param.name + " as " + type_name
+      // Classic accepts bare types in extern declarations. Keep the source
+      // signature and give each positional parameter a stable documentation key.
+      param_name = param.name
+      part = type_name
+      if typeof(param_name) != "string" or param_name == "" then
+        param_name = "arg" + (i + 1)
+      else
+        part = param_name + " as " + type_name
+      end if
       if param.is_out then part = "out " + part end if
       pieces = pieces + [part]
-      parameters = parameters + [model.ParameterDoc(param.name, type_name, false, "", false, comments.tagText(doc, "param", param.name))]
+      parameters = parameters + [model.ParameterDoc(param_name, type_name, false, "", false, comments.tagText(doc, "param", param_name))]
     end for
   end if
   return_type = "" + node.ret_ty
